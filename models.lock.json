@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "models": {
+    "nemochonk-exl3-3.16bpw": {
+      "weights": {
+        "source": {
+          "hf": "abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw",
+          "revision": "220f96d6cd2b0ccc567cf851b7824b0966ccc006"
+        },
+        "include": [
+          "*.safetensors",
+          "*.json",
+          "*.jinja",
+          "LICENSE.md"
+        ],
+        "exclude": [
+          "quantization_config.json",
+          "tokenizer.json"
+        ],
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "size": 3010,
+            "sha256": "6fe2ba6703c7530629e338d7e6cbb5e31a3bce8140872798fd75f21f2f70d38b"
+          },
+          {
+            "path": "chat_template.jinja",
+            "size": 3117,
+            "sha256": "e4e23e1b23855c04f60e1b70371cf91e6d1f925e7e720b816a5df4ec5bcbf093"
+          },
+          {
+            "path": "config.json",
+            "size": 4493,
+            "sha256": "c4b7faf15b96e3f323be60e8aeb3da7132079a55ba5f0057d7d92cb98f9a7911"
+          },
+          {
+            "path": "generation_config.json",
+            "size": 168,
+            "sha256": "cb53cc295b30798eca63e152db641fd89ef51bc06908fb1d99327d1a90998906"
+          },
+          {
+            "path": "model-00001-of-00006.safetensors",
+            "size": 7466547781,
+            "sha256": "e660ba353ce2af206d9b821a664c7fee72b602f442c9198d9a2fc68d9cf6182b"
+          },
+          {
+            "path": "model-00002-of-00006.safetensors",
+            "size": 8357410775,
+            "sha256": "fa89e42b3ed685f48c16fde4dd2b2cb6b73ddd248c8e0e39c082996b2e92b7c8"
+          },
+          {
+            "path": "model-00003-of-00006.safetensors",
+            "size": 8189211370,
+            "sha256": "d879bc1da09e82bad5cac6edb3499dfd5bf107191ccf438af192aad5d8b80a92"
+          },
+          {
+            "path": "model-00004-of-00006.safetensors",
+            "size": 7605392969,
+            "sha256": "18132b36c561292b298c6c837369babfd5901c8b294b0a463c5322b4d90c95fb"
+          },
+          {
+            "path": "model-00005-of-00006.safetensors",
+            "size": 7936927197,
+            "sha256": "0d0e3fdfff0a1a56c2eb7e9cdbdcbbf8551973fee3f5954322cc6f03507fcfb0"
+          },
+          {
+            "path": "model-00006-of-00006.safetensors",
+            "size": 2546292579,
+            "sha256": "a91917f8c8125fa48b481d64e35dac2a5b7139212674fd6e1c9517f7ed403e94"
+          },
+          {
+            "path": "model.safetensors.index.json",
+            "size": 11821328,
+            "sha256": "97e49ef55c0bab18e6291eccbbf088e525bc93e5a4e4d01e90ffea7434088229"
+          },
+          {
+            "path": "model.safetensors.index.quant_mtp.json",
+            "size": 12310060,
+            "sha256": "d234a3dcf9fc8bdc7f707d8abb3ad93d384d80f829b522aa03ec78175da3fa77"
+          },
+          {
+            "path": "mtp-s125-bf16-overlay.safetensors",
+            "size": 154183096,
+            "sha256": "f592a88a876e62ede9e4c6746e5d4e63eb07b89de5059cea25d99f399231c488"
+          },
+          {
+            "path": "preprocessor_config.json",
+            "size": 424,
+            "sha256": "68d5667bc45bbb31d39b02bd73f6a566e16876c082246c10c9dda89b66da125e"
+          },
+          {
+            "path": "tekken.json",
+            "size": 33528416,
+            "sha256": "27aeaa4a09f008272de4fb4636d39e11822ac0fe6b6c7431344a191d8f1bb70c"
+          },
+          {
+            "path": "tokenizer_config.json",
+            "size": 237,
+            "sha256": "2d171e0b4de9e8064a80bd6a4e3b50e419d32dff0bc2b1a84581bfda941e9347"
+          }
+        ]
+      }
+    },
+    "nemochonk-exl3-2.18bpw": {
+      "weights": {
+        "source": {
+          "hf": "abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw",
+          "revision": "bb4b9baef18fb67b40d186820d15cfac98b3b0bd"
+        },
+        "include": [
+          "*.safetensors",
+          "*.json",
+          "*.jinja",
+          "LICENSE.md"
+        ],
+        "exclude": [
+          "quantization_config.json",
+          "tokenizer.json"
+        ],
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "size": 3010,
+            "sha256": "6fe2ba6703c7530629e338d7e6cbb5e31a3bce8140872798fd75f21f2f70d38b"
+          },
+          {
+            "path": "chat_template.jinja",
+            "size": 3117,
+            "sha256": "e4e23e1b23855c04f60e1b70371cf91e6d1f925e7e720b816a5df4ec5bcbf093"
+          },
+          {
+            "path": "config.json",
+            "size": 4493,
+            "sha256": "fcbd0a7f3a31c26114a4774e3807090109c26a60a5e6e16ce42079066063d607"
+          },
+          {
+            "path": "generation_config.json",
+            "size": 168,
+            "sha256": "cb53cc295b30798eca63e152db641fd89ef51bc06908fb1d99327d1a90998906"
+          },
+          {
+            "path": "model-00001-of-00004.safetensors",
+            "size": 8313019528,
+            "sha256": "602d1f9af875433c3bcf14e37c13bf85ab80dcd84f7a69bb9d98c68bdf133e3f"
+          },
+          {
+            "path": "model-00002-of-00004.safetensors",
+            "size": 8401868482,
+            "sha256": "d978c434dce1b40b26a7877d1cd78033f83f70b439bee5e2c792cf196503535b"
+          },
+          {
+            "path": "model-00003-of-00004.safetensors",
+            "size": 8071696862,
+            "sha256": "696426cabe81932ef2029f1af333a354dd38f7f19ac8ee07d980e2632485a6c3"
+          },
+          {
+            "path": "model-00004-of-00004.safetensors",
+            "size": 5536418153,
+            "sha256": "9c832b8ef13222ad447889ad1da83b016d33b649493f4c55eb7ea0bd79a9bb13"
+          },
+          {
+            "path": "model.safetensors.index.json",
+            "size": 11821328,
+            "sha256": "b5f71e689108cfc573a728c18aee3323564defd75d85d672d952aff68d34bde6"
+          },
+          {
+            "path": "model.safetensors.index.quant_mtp.json",
+            "size": 12310060,
+            "sha256": "472e8c649f085aa70781e4e24800571900d1f2191f9e089b2e3e98b86f004aa5"
+          },
+          {
+            "path": "mtp-s125-bf16-overlay.safetensors",
+            "size": 154183096,
+            "sha256": "f592a88a876e62ede9e4c6746e5d4e63eb07b89de5059cea25d99f399231c488"
+          },
+          {
+            "path": "preprocessor_config.json",
+            "size": 424,
+            "sha256": "68d5667bc45bbb31d39b02bd73f6a566e16876c082246c10c9dda89b66da125e"
+          },
+          {
+            "path": "tekken.json",
+            "size": 33528416,
+            "sha256": "27aeaa4a09f008272de4fb4636d39e11822ac0fe6b6c7431344a191d8f1bb70c"
+          },
+          {
+            "path": "tokenizer_config.json",
+            "size": 237,
+            "sha256": "2d171e0b4de9e8064a80bd6a4e3b50e419d32dff0bc2b1a84581bfda941e9347"
+          }
+        ]
+      }
+    },
+    "nemochonk-exl3-3.02bpw": {
+      "weights": {
+        "source": {
+          "hf": "abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw",
+          "revision": "17c921bb5e880b346158c3d756d3cf81afc635a5"
+        },
+        "include": [
+          "*.safetensors",
+          "*.json",
+          "*.jinja",
+          "LICENSE.md"
+        ],
+        "exclude": [
+          "quantization_config.json",
+          "tokenizer.json"
+        ],
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "size": 3010,
+            "sha256": "6fe2ba6703c7530629e338d7e6cbb5e31a3bce8140872798fd75f21f2f70d38b"
+          },
+          {
+            "path": "chat_template.jinja",
+            "size": 3117,
+            "sha256": "e4e23e1b23855c04f60e1b70371cf91e6d1f925e7e720b816a5df4ec5bcbf093"
+          },
+          {
+            "path": "config.json",
+            "size": 4493,
+            "sha256": "16097dca594ca6d50f51cd03c6096b4f0205e584c7639ddf4ed4b99de55f80fd"
+          },
+          {
+            "path": "generation_config.json",
+            "size": 168,
+            "sha256": "cb53cc295b30798eca63e152db641fd89ef51bc06908fb1d99327d1a90998906"
+          },
+          {
+            "path": "model-00001-of-00006.safetensors",
+            "size": 7404026437,
+            "sha256": "f127de584d35876e546577a739c55625cccbc79bcdfeeced223ce21b1125ae5c"
+          },
+          {
+            "path": "model-00002-of-00006.safetensors",
+            "size": 8174565271,
+            "sha256": "c2f5aecc1d6c0f4465d94b03d8bbf514125aad1ec7930fe3918297d70a01590b"
+          },
+          {
+            "path": "model-00003-of-00006.safetensors",
+            "size": 7908848162,
+            "sha256": "1326e27df320247e7cff82b6784d52dc2b55cbf98ae6d1b5cf0d91482c206de4"
+          },
+          {
+            "path": "model-00004-of-00006.safetensors",
+            "size": 8320236190,
+            "sha256": "6b2a6c7d93f480425b428df514835a0e2473611b6697ba0bae6fe81330153359"
+          },
+          {
+            "path": "model-00005-of-00006.safetensors",
+            "size": 8584773062,
+            "sha256": "eb3790881db987eceebefd365d43d59ed60c7ea9b44f2eb467cea2c482353c01"
+          },
+          {
+            "path": "model-00006-of-00006.safetensors",
+            "size": 332296135,
+            "sha256": "39fe398775405b81063dc858f8c6fb7bfc34167f676eecb187d5815e1ab11287"
+          },
+          {
+            "path": "model.safetensors.index.json",
+            "size": 11821328,
+            "sha256": "94520c73c585ef6f5ab5c3639c22a5716f48e1d92ec1a2cf11611d1ebfbc11db"
+          },
+          {
+            "path": "model.safetensors.index.quant_mtp.json",
+            "size": 12310060,
+            "sha256": "adf33ccf184e0e56217d1cbd7fe9fac69d7dcd745a0e40a2dd3a9dc49f805b3c"
+          },
+          {
+            "path": "mtp-s125-bf16-overlay.safetensors",
+            "size": 154183096,
+            "sha256": "f592a88a876e62ede9e4c6746e5d4e63eb07b89de5059cea25d99f399231c488"
+          },
+          {
+            "path": "preprocessor_config.json",
+            "size": 424,
+            "sha256": "68d5667bc45bbb31d39b02bd73f6a566e16876c082246c10c9dda89b66da125e"
+          },
+          {
+            "path": "tekken.json",
+            "size": 33528416,
+            "sha256": "27aeaa4a09f008272de4fb4636d39e11822ac0fe6b6c7431344a191d8f1bb70c"
+          },
+          {
+            "path": "tokenizer_config.json",
+            "size": 237,
+            "sha256": "2d171e0b4de9e8064a80bd6a4e3b50e419d32dff0bc2b1a84581bfda941e9347"
+          }
+        ]
+      }
+    }
+  }
+}

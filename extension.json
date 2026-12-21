@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "name": "nemochonk_exl3",
+  "version": "0.1.0",
+  "api_version": ">= 0.3.120",
+  "entry": "nemochonk_exl3_register",
+  "registration_target": "gufo_nemochonk_exl3",
+  "depends": [],
+  "platforms": [
+    "linux"
+  ],
+  "providers": [
+    {
+      "id": "nemochonk-exl3",
+      "capability": "text_generation",
+      "keys": [
+        "safetensors:nemochonk",
+        "safetensors:NemoChonkForConditionalGeneration"
+      ],
+      "model_ids": [
+        "nemochonk-exl3-3.16bpw",
+        "nemochonk-exl3-2.18bpw",
+        "nemochonk-exl3-3.02bpw"
+      ],
+      "speculative": [
+        "mtp"
+      ],
+      "target": "gufo_nemochonk_exl3_hip",
+      "entry": "nemochonk_exl3_provider_register"
+    }
+  ],
+  "models": [
+    {
+      "id": "nemochonk-exl3-3.16bpw",
+      "provider": "nemochonk-exl3",
+      "license": "apache-2.0",
+      "description": "NemoChonk Nano 95B-A7B Preview, mixed-width GSQ-RCO-EXL3 3.16 bpw (2.5 bpw floor, 6 bpw head, embedded s125 BF16 MTP and 6 bpw Pixtral vision)",
+      "components": [
+        {
+          "role": "weights",
+          "option": "--model",
+          "install": "required",
+          "source": {
+            "hf": "abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw",
+            "revision": "220f96d6cd2b0ccc567cf851b7824b0966ccc006"
+          },
+          "include": [
+            "*.safetensors",
+            "*.json",
+            "*.jinja",
+            "LICENSE.md"
+          ],
+          "exclude": [
+            "quantization_config.json",
+            "tokenizer.json"
+          ],
+          "entry": "."
+        }
+      ]
+    },
+    {
+      "id": "nemochonk-exl3-2.18bpw",
+      "provider": "nemochonk-exl3",
+      "license": "apache-2.0",
+      "description": "NemoChonk Nano 95B-A7B Preview, mixed-width GSQ-RCO-EXL3 2.18 bpw (32 GB RAM-resident tier, 6 bpw head, embedded s125 BF16 MTP and 6 bpw Pixtral vision)",
+      "components": [
+        {
+          "role": "weights",
+          "option": "--model",
+          "install": "required",
+          "source": {
+            "hf": "abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw",
+            "revision": "bb4b9baef18fb67b40d186820d15cfac98b3b0bd"
+          },
+          "include": [
+            "*.safetensors",
+            "*.json",
+            "*.jinja",
+            "LICENSE.md"
+          ],
+          "exclude": [
+            "quantization_config.json",
+            "tokenizer.json"
+          ],
+          "entry": "."
+        }
+      ]
+    },
+    {
+      "id": "nemochonk-exl3-3.02bpw",
+      "provider": "nemochonk-exl3",
+      "license": "apache-2.0",
+      "description": "NemoChonk Nano 95B-A7B Preview, mixed-width GSQ-RCO-EXL3 3.02 bpw (8 bpw head, embedded s125 BF16 MTP and 6 bpw Pixtral vision)",
+      "components": [
+        {
+          "role": "weights",
+          "option": "--model",
+          "install": "required",
+          "source": {
+            "hf": "abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw",
+            "revision": "17c921bb5e880b346158c3d756d3cf81afc635a5"
+          },
+          "include": [
+            "*.safetensors",
+            "*.json",
+            "*.jinja",
+            "LICENSE.md"
+          ],
+          "exclude": [
+            "quantization_config.json",
+            "tokenizer.json"
+          ],
+          "entry": "."
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "name": "--dense-prefill-cache",
+      "type": "string",
+      "commands": [
+        "serve",
+        "bench",
+        "prompt"
+      ],
+      "providers": [
+        "nemochonk-exl3"
+      ],
+      "help": "Dense trunk Q8 prefill cache mode: auto (default, enabled when >=8 GiB headroom), on, or off"
+    },
+    {
+      "name": "--mtp-overlay",
+      "type": "string",
+      "commands": [
+        "serve",
+        "bench",
+        "prompt"
+      ],
+      "providers": [
+        "nemochonk-exl3"
+      ],
+      "help": "MTP weight index selection: auto (default s125 BF16 overlay) or quant (EXL3 MTP index)"
+    }
+  ],
+  "targets": {
+    "gufo_nemochonk_exl3": {
+      "requires": []
+    },
+    "gufo_nemochonk_exl3_hip": {
+      "requires": [
+        "hip"
+      ]
+    },
+    "nemochonk_exl3_format_test": {
+      "requires": [
+        "testing"
+      ],
+      "role": "test"
+    },
+    "nemochonk_exl3_pack_test": {
+      "requires": [
+        "testing"
+      ],
+      "role": "test"
+    },
+    "nemochonk_exl3_probe_test": {
+      "requires": [
+        "testing"
+      ],
+      "role": "test"
+    },
+    "nemochonk_exl3_text_test": {
+      "requires": [
+        "testing"
+      ],
+      "role": "test"
+    },
+    "nemochonk_exl3_ops_test": {
+      "requires": [
+        "hip",
+        "testing"
+      ],
+      "role": "test"
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/crucible.txt",
+    "licenses/exllamav3.txt"
+  ]
+}
