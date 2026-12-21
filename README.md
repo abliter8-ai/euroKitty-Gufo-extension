@@ -228,7 +228,7 @@ Issues and pull requests are welcome, particularly physical `gfx1150` (Strix Poi
 <a name="licence"></a>
 ## <img src="https://get.abliter8.ai/doc-assets/licence.png" alt="Licence" height="58">
 
-Original code in this repository is released under the **MIT Licence** ([LICENSE](LICENSE)). Adapted `mul1` trellis lane-window and front-tile HIP structures retain their upstream **Apache-2.0** and **MIT** notices (`SPDX-License-Identifier: MIT AND Apache-2.0`); see **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)**, **[licenses/crucible.txt](licenses/crucible.txt)**, and **[licenses/exllamav3.txt](licenses/exllamav3.txt)**. Model weights downloaded via `gufo model install` remain governed by their upstream repository licences (`Apache-2.0`).
+Original code in this repository is released under the **MIT Licence** ([LICENSE](LICENSE)). Adapted `mul1` trellis lane-window and front-tile HIP structures retain their upstream **Apache-2.0** and **MIT** notices (`SPDX-License-Identifier: MIT AND Apache-2.0`); see **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)**, **[licenses/crucible.txt](licenses/crucible.txt)**, and **[licenses/exllamav3.txt](licenses/exllamav3.txt)**. Model weights downloaded via `gufo model install` remain governed by the **[Mistral 5 Ecosystem Open-Weight Licence](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md)** (`LICENSE.md` inside each checkpoint; `"license": "other"` in `extension.json`).
 
 <a name="acknowledgements"></a>
 ## <img src="https://get.abliter8.ai/doc-assets/acknowledgements.png" alt="Acknowledgements" height="58">
