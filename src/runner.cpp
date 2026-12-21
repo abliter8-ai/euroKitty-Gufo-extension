@@ -1567,11 +1567,15 @@ std::shared_ptr<TextModelRunner> CreateNemoChonkExl3Runner(
     if (!tokenizer)
       throw std::runtime_error("tekken.json: " + why);
 
+    const bool want_mtp =
+        (!spec.off && spec.backend == TextSpeculativeBackend::kMtp);
+
     EngineOptions eopts;
     eopts.context = static_cast<int>(
         options.max_context ? options.max_context : kDefaultContext);
     eopts.chunk = kChunk;
     eopts.dense_prefill_cache = cache_mode;
+    eopts.load_mtp = want_mtp;
     auto engine = std::make_unique<Engine>(pack, eopts);
     if (static_cast<std::size_t>(engine->vocab()) != tokenizer->VocabSize()) {
       throw std::runtime_error(

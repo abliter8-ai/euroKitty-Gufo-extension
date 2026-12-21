@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "nemochonk_exl3",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "api_version": ">= 0.3.120",
   "entry": "nemochonk_exl3_register",
   "registration_target": "gufo_nemochonk_exl3",

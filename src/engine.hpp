@@ -29,6 +29,7 @@ struct EngineOptions {
   int context{32768};
   int chunk{2048};
   DensePrefillCacheMode dense_prefill_cache{DensePrefillCacheMode::kAuto};
+  bool load_mtp{true};
 };
 
 /// Device vision embeddings replacing `[first, first + count)` `[IMG]` tokens.

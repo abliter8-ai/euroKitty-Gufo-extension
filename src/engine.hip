@@ -38,7 +38,10 @@ constexpr int kNumBlocks = 40;
 constexpr int kNumGdp = 32;
 constexpr int kNumMqa = 8;
 constexpr int kScoreKeys = 512;
-constexpr std::size_t kStagingBytes = std::size_t{256} << 20;
+constexpr std::size_t kStagingBytes = std::size_t{64} << 20;
+constexpr std::size_t kWeightSlabBytes = std::size_t{64} << 20;
+constexpr std::size_t kWeightSlabMaxItem = std::size_t{16} << 20;
+constexpr std::size_t kTightPoolBytes = std::size_t{36} << 30;
 constexpr std::size_t kAutoDenseCacheHeadroom = std::size_t{10} << 30;
 
 void CheckHip(hipError_t rc, const char* what) {
@@ -264,6 +267,9 @@ struct Engine::Impl {
   std::vector<void*> device_allocs;
   std::vector<void*> q8_allocs;
   std::vector<void*> pinned_allocs;
+  u8* slab_ptr{nullptr};
+  std::size_t slab_rem{0};
+  bool slab_active{false};
 
   std::vector<Block> blocks;
   std::vector<GdpLayer> gdp;
@@ -302,10 +308,27 @@ struct Engine::Impl {
 
   template<class T>
   T* Device(std::size_t n) {
+    const std::size_t bytes = n * sizeof(T);
+    if (slab_active && bytes <= kWeightSlabMaxItem) {
+      const std::size_t aligned = (bytes + 255U) & ~std::size_t{255U};
+      if (aligned > slab_rem) {
+        void* slab = nullptr;
+        CheckHip(hipMalloc(&slab, kWeightSlabBytes + 4096U),
+                 "hipMalloc weight slab");
+        device_allocs.push_back(slab);
+        slab_ptr = static_cast<u8*>(slab);
+        slab_rem = kWeightSlabBytes;
+      }
+      void* p = slab_ptr;
+      slab_ptr += aligned;
+      slab_rem -= aligned;
+      total_device_bytes += bytes;
+      return static_cast<T*>(p);
+    }
     void* p = nullptr;
-    CheckHip(hipMalloc(&p, n * sizeof(T) + 4096U), "hipMalloc");
+    CheckHip(hipMalloc(&p, bytes + 4096U), "hipMalloc");
     device_allocs.push_back(p);
-    total_device_bytes += n * sizeof(T);
+    total_device_bytes += bytes;
     return static_cast<T*>(p);
   }
 
@@ -372,8 +395,12 @@ struct Engine::Impl {
       Sync();
       res.exl.front = front;
     } else {
-      // Large tensor (e.g. lm_head > 256 MiB): chunk through pinned staging_h
-      // so ROCm DMA never touches a file-backed mmap pointer directly.
+      // Large tensor (e.g. lm_head > kStagingBytes): release staging_d while
+      // holding tmp so tight 28.7 GiB APU GTT pools do not double-pay staging.
+      if (staging_d != nullptr) {
+        (void)hipFree(staging_d);
+        staging_d = nullptr;
+      }
       void* tmp = nullptr;
       CheckHip(hipMalloc(&tmp, v.trellis->size_bytes + 4096U),
                "tmp large trellis");
@@ -394,6 +421,9 @@ struct Engine::Impl {
                           static_cast<u32>(expected_out), v.k2, front, q);
       Sync();
       (void)hipFree(tmp);
+      void* tmp_stage = nullptr;
+      CheckHip(hipMalloc(&tmp_stage, kStagingBytes + 4096U), "staging_d");
+      staging_d = static_cast<u16*>(tmp_stage);
       res.exl.front = front;
     }
     res.exl.tiles = d_tiles;
@@ -687,8 +717,11 @@ struct Engine::Impl {
     }
   }
 
-  void LoadModel() {
+  void LoadModel(bool want_mtp) {
     LoadConfig();
+    slab_active = true;
+    slab_ptr = nullptr;
+    slab_rem = 0;
     void* tmp_stage = nullptr;
     CheckHip(hipMalloc(&tmp_stage, kStagingBytes + 4096U), "staging_d");
     staging_d = static_cast<u16*>(tmp_stage);
@@ -753,7 +786,7 @@ struct Engine::Impl {
         static_cast<std::size_t>(VOCAB) * D);
     embed = Upload<u16>(emb_h.data(), emb_h.size());
 
-    if (pack->Find("mtp.pre_fc_norm_embedding.weight") != nullptr) {
+    if (want_mtp && pack->Find("mtp.pre_fc_norm_embedding.weight") != nullptr) {
       has_mtp_flag = true;
       const std::string ml = "mtp.layers.0.";
       mqa.push_back(LoadMqa(-1, ml + "mixer."));
@@ -775,11 +808,30 @@ struct Engine::Impl {
       mtp_out.out = MH;
     }
 
+    slab_active = false;
     (void)hipFree(staging_d);
     staging_d = nullptr;
     (void)hipHostFree(staging_h);
     staging_h = nullptr;
     pack->ReleasePageCache();
+  }
+
+  void BindReadOutputs() {
+    for (auto& b : blocks) {
+      b.mix.out = A;
+      if (b.moe >= 0) {
+        b.pre.out = F;
+        b.shortcut.out = B;
+      } else if (b.dense) {
+        b.pre.out = F;
+      }
+    }
+    if (has_mtp_flag) {
+      mtp_mix.out = A;
+      mtp_shortcut.out = B;
+      mtp_pre.out = F;
+      mtp_out.out = MH;
+    }
   }
 
   void AllocateScratch() {
@@ -1308,12 +1360,15 @@ Engine::Engine(std::shared_ptr<const Pack> pack, const EngineOptions& options)
   m.pack = std::move(pack);
   m.ctx = (std::max(options.context, 512) + kScoreKeys - 1) / kScoreKeys *
           kScoreKeys;
-  m.chunk = std::max(options.chunk, MAXROWS + 1);
+  int req_chunk = options.chunk;
+  if (QueryEffectiveHeadroomBytes() < kTightPoolBytes)
+    req_chunk = std::min(req_chunk, 512);
+  m.chunk = std::max(req_chunk, MAXROWS + 1);
   CheckHip(hipStreamCreate(&m.q), "hipStreamCreate");
+  m.LoadModel(options.load_mtp);
+  m.weight_device_bytes = m.total_device_bytes;
   m.AllocateScratch();
-  const std::size_t scratch_b = m.total_device_bytes;
-  m.LoadModel();
-  m.weight_device_bytes = m.total_device_bytes - scratch_b;
+  m.BindReadOutputs();
 
   if (options.dense_prefill_cache == DensePrefillCacheMode::kOn) {
     m.use_q8_cache = true;
