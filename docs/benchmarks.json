@@ -2,7 +2,7 @@
   "schema": "gufo-benchmarks/2",
   "model": {
     "id": "nemochonk-exl3",
-    "name": "NemoChonk Nano 95B-A7B GSQ-RCO-EXL3",
+    "name": "NemoChonk Nano 95B-A7B",
     "category": "llm",
     "summary": "NemoChonk Nano 95B-A7B mixed-width GSQ-RCO-EXL3 (3.16 bpw and 2.18 bpw) served by Gufo with the nemochonk_exl3 extension and embedded s125 BF16 MTP drafting, measured over HTTP on Strix Halo (gfx1151).",
     "variants": {
@@ -80,8 +80,8 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "peak device-global hipMemGetInfo used bytes (total - free), sampled every 250 ms during the request; idle_gib is the same counter before the server started",
@@ -116,8 +116,8 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "peak device-global hipMemGetInfo used bytes (total - free), sampled every 250 ms during the request; idle_gib is the same counter before the server started",
@@ -133,8 +133,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 59023 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
@@ -151,8 +151,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 40765 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
@@ -169,8 +169,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 37639 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
@@ -187,8 +187,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 35189 --sessions 2 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
@@ -205,8 +205,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 41075 --sessions 4 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
@@ -223,8 +223,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 60923 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
@@ -241,8 +241,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 59651 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
@@ -259,8 +259,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 37587 --sessions 2 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
@@ -277,8 +277,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 52497 --sessions 4 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
@@ -295,8 +295,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 36459 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
@@ -334,8 +334,8 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "file cache reset before each launch with the supplied --drop-caches command",
@@ -370,8 +370,8 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "pp2048/tg128; depth is a cached conversation prefix of synthetic text, one text cut at every depth (8-token reply); measured turn task is recorded per row; tolerance max(32, 0.500%) on cache_n and prompt_n; actual counts per sample in rows",
@@ -407,8 +407,8 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "pp2048/tg128; depth is a cached conversation prefix of synthetic text, one text cut at every depth (8-token reply); measured turn task is recorded per row; tolerance max(32, 0.500%) on cache_n and prompt_n; actual counts per sample in rows",
@@ -446,8 +446,8 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "pp2048/tg128; depth is a cached conversation prefix of synthetic text, one text cut at every depth (8-token reply); measured turn task is recorded per row; tolerance max(32, 0.500%) on cache_n and prompt_n; actual counts per sample in rows",
@@ -485,8 +485,8 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "pp2048/tg128; depth is a cached conversation prefix of synthetic text, one text cut at every depth (8-token reply); measured turn task is recorded per row; tolerance max(32, 0.500%) on cache_n and prompt_n; actual counts per sample in rows",
@@ -503,8 +503,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 51055 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
@@ -521,8 +521,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 51055 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
@@ -539,8 +539,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 51055 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
@@ -557,8 +557,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 51055 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
@@ -575,8 +575,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 53273 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
@@ -593,8 +593,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 53273 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
@@ -611,8 +611,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 53273 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
@@ -629,8 +629,8 @@
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.0",
-        "revision": "1fa64f9b79e21659fa0b38f5149d51795698daf3"
+        "version": "0.1.1",
+        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
       },
       "notes": [
         "gufo serve --port 53273 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",

@@ -7,7 +7,7 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 ### GSQ-RCO-EXL3 3.16 bpw
 
 <!-- bench:single-ar-exl3-316 -->
-| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 GSQ-RCO-EXL3 3.16 bpw AR<br>Depth (tokens) | Gufo pp (tok/s) | llama.cpp pp (tok/s) | Gain | Gufo tg (tok/s) | llama.cpp tg (tok/s) | Gain |
+| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 3.16 bpw AR<br>Depth (tokens) | Gufo pp (tok/s) | llama.cpp pp (tok/s) | Gain | Gufo tg (tok/s) | llama.cpp tg (tok/s) | Gain |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | 1404.21 | N/A | N/A | 33.74 | N/A | N/A |
 | 4,096 | 1319.01 | N/A | N/A | 33.24 | N/A | N/A |
@@ -18,7 +18,7 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 ### GSQ-RCO-EXL3 2.18 bpw
 
 <!-- bench:single-ar-exl3-218 -->
-| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 GSQ-RCO-EXL3 2.18 bpw AR<br>Depth (tokens) | Gufo pp (tok/s) | llama.cpp pp (tok/s) | Gain | Gufo tg (tok/s) | llama.cpp tg (tok/s) | Gain |
+| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 2.18 bpw AR<br>Depth (tokens) | Gufo pp (tok/s) | llama.cpp pp (tok/s) | Gain | Gufo tg (tok/s) | llama.cpp tg (tok/s) | Gain |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | 1420.96 | N/A | N/A | 37.34 | N/A | N/A |
 | 4,096 | 1359.85 | N/A | N/A | 37.24 | N/A | N/A |
@@ -31,7 +31,7 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 ### GSQ-RCO-EXL3 3.16 bpw
 
 <!-- bench:single-drafter-exl3-316 -->
-| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 GSQ-RCO-EXL3 3.16 bpw MTP<br>Depth (tokens) | Gufo pp (tok/s) | Gufo tg mixed (tok/s) | llama.cpp AR tg mixed (tok/s) | Gain mixed |
+| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 3.16 bpw MTP<br>Depth (tokens) | Gufo pp (tok/s) | Gufo tg mixed (tok/s) | llama.cpp AR tg mixed (tok/s) | Gain mixed |
 | ---: | ---: | ---: | ---: | ---: |
 | 0 | 1396.61 | 46.82 | N/A | N/A |
 | 4,096 | 1312.63 | 46.35 | N/A | N/A |
@@ -42,7 +42,7 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 ### GSQ-RCO-EXL3 2.18 bpw
 
 <!-- bench:single-drafter-exl3-218 -->
-| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 GSQ-RCO-EXL3 2.18 bpw MTP<br>Depth (tokens) | Gufo pp (tok/s) | Gufo tg mixed (tok/s) | llama.cpp AR tg mixed (tok/s) | Gain mixed |
+| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 2.18 bpw MTP<br>Depth (tokens) | Gufo pp (tok/s) | Gufo tg mixed (tok/s) | llama.cpp AR tg mixed (tok/s) | Gain mixed |
 | ---: | ---: | ---: | ---: | ---: |
 | 0 | 1415.95 | 47.00 | N/A | N/A |
 | 4,096 | 1338.34 | 49.01 | N/A | N/A |
@@ -55,7 +55,7 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 ### GSQ-RCO-EXL3 3.16 bpw
 
 <!-- bench:multi-ar-exl3-316 -->
-| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 GSQ-RCO-EXL3 3.16 bpw AR<br>Users | Gufo AR (tok/s) | llama.cpp AR (tok/s) | Gain |
+| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 3.16 bpw AR<br>Users | Gufo AR (tok/s) | llama.cpp AR (tok/s) | Gain |
 | ---: | ---: | ---: | ---: |
 | 1 | 33.97 | N/A | N/A |
 | 2 | 67.86 | N/A | N/A |
@@ -66,7 +66,7 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 ### GSQ-RCO-EXL3 2.18 bpw
 
 <!-- bench:multi-ar-exl3-218 -->
-| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 GSQ-RCO-EXL3 2.18 bpw AR<br>Users | Gufo AR (tok/s) | llama.cpp AR (tok/s) | Gain |
+| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 2.18 bpw AR<br>Users | Gufo AR (tok/s) | llama.cpp AR (tok/s) | Gain |
 | ---: | ---: | ---: | ---: |
 | 1 | 38.11 | N/A | N/A |
 | 2 | 76.23 | N/A | N/A |
@@ -79,7 +79,7 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 ### GSQ-RCO-EXL3 3.16 bpw
 
 <!-- bench:multi-drafter-exl3-316 -->
-| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 GSQ-RCO-EXL3 3.16 bpw MTP<br>Users | Gufo mixed (tok/s) | llama.cpp mixed (tok/s) | Gain |
+| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 3.16 bpw MTP<br>Users | Gufo mixed (tok/s) | llama.cpp mixed (tok/s) | Gain |
 | ---: | ---: | ---: | ---: |
 | 1 | 47.91 | N/A | N/A |
 | 2 | 96.67 | N/A | N/A |
@@ -90,7 +90,7 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 ### GSQ-RCO-EXL3 2.18 bpw
 
 <!-- bench:multi-drafter-exl3-218 -->
-| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 GSQ-RCO-EXL3 2.18 bpw MTP<br>Users | Gufo mixed (tok/s) | llama.cpp mixed (tok/s) | Gain |
+| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 2.18 bpw MTP<br>Users | Gufo mixed (tok/s) | llama.cpp mixed (tok/s) | Gain |
 | ---: | ---: | ---: | ---: |
 | 1 | 57.53 | N/A | N/A |
 | 2 | 115.05 | N/A | N/A |
@@ -101,7 +101,7 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 ## Cold-Cache Loading Time
 
 <!-- bench:loading -->
-| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3<br>Target | Gufo ready (s) | llama.cpp ready (s) | Gain |
+| NemoChonk Nano 95B-A7B<br>Target | Gufo ready (s) | llama.cpp ready (s) | Gain |
 | --- | ---: | ---: | ---: |
 | GSQ-RCO-EXL3 3.16 bpw | 31.82 | N/A | N/A |
 | GSQ-RCO-EXL3 2.18 bpw | 28.29 | N/A | N/A |
@@ -112,7 +112,7 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 ### GSQ-RCO-EXL3 3.16 bpw
 
 <!-- bench:memory-exl3-316 -->
-| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 GSQ-RCO-EXL3 3.16 bpw AR<br>Workload | Gufo GiB | llama.cpp GiB | Gain |
+| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 3.16 bpw AR<br>Workload | Gufo GiB | llama.cpp GiB | Gain |
 | --- | ---: | ---: | ---: |
 | pp2048 + tg128 | 49.20 | N/A | N/A |
 <!-- /bench -->
@@ -120,7 +120,7 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 ### GSQ-RCO-EXL3 2.18 bpw
 
 <!-- bench:memory-exl3-218 -->
-| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 GSQ-RCO-EXL3 2.18 bpw AR<br>Workload | Gufo GiB | llama.cpp GiB | Gain |
+| NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 2.18 bpw AR<br>Workload | Gufo GiB | llama.cpp GiB | Gain |
 | --- | ---: | ---: | ---: |
 | pp2048 + tg128 | 38.20 | N/A | N/A |
 <!-- /bench -->

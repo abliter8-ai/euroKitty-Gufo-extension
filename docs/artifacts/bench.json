@@ -4,7 +4,7 @@
   "model": {
     "id": "nemochonk-exl3",
     "docs": "nemochonk-exl3",
-    "label": "NemoChonk Nano 95B-A7B GSQ-RCO-EXL3"
+    "label": "NemoChonk Nano 95B-A7B"
   },
   "files": {
     "gguf": "NemoChonk-Nano-95B-A7B GSQ-RCO-EXL3 safetensors checkpoint directory"
