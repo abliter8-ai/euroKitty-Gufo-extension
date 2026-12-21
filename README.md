@@ -6,10 +6,11 @@
 
 **Native mixed-width `GSQ-RCO-EXL3` (`1.5–8.0 bpw`) inference, `s125` MTP speculative decoding, Pixtral vision, and rank-3 PEFT LoRA support for NemoChonk Nano 95B-A7B on AMD Ryzen AI (`gfx1151` &amp; `gfx1150`) inside stock Gufo.**
 
-<sub>Out-of-tree Gufo extension (`api_version >= 0.3.120`) · coexists cleanly alongside built-in `gguf:nemochonk` with zero binary patches.</sub>
+<sub>Out-of-tree Gufo extension (`api_version >= 0.3.120`) · part of the <a href="https://github.com/abliter8-ai/euroKitty"><b>euroKitty</b></a> multi-platform NemoChonk Nano 95B-A7B suite · coexists cleanly alongside built-in `gguf:nemochonk` with zero binary patches.</sub>
 
 <br/>
 
+[![euroKitty](https://img.shields.io/badge/euroKitty-main_repo-FF093A?style=for-the-badge&labelColor=0D0D0D)](https://github.com/abliter8-ai/euroKitty)
 ![ROCm HIP](https://img.shields.io/badge/ROCm_HIP-gfx1151_·_gfx1150-FF093A?style=for-the-badge&logo=amd&logoColor=white)
 ![Gufo SDK](https://img.shields.io/badge/Gufo_SDK-0.3.120+-FF093A?style=for-the-badge&labelColor=0D0D0D)
 ![MTP Decode](https://img.shields.io/badge/MTP_decode-47--58_tok%2Fs-FF093A?style=for-the-badge&labelColor=0D0D0D)
@@ -41,7 +42,7 @@
 Because Gufo's built-in `nemochonk_nano` module registers only `gguf:nemochonk`, `nemochonk_exl3` claims `safetensors:nemochonk` and `safetensors:NemoChonkForConditionalGeneration` with zero provider-key overlap. Install it into stock `gufo 0.44.0+` with one command.
 
 > [!TIP]
-> Looking for measured HTTP throughput, load times, and KLD / perplexity comparisons against `hf-base` and uniform EXL3? See **[docs/BENCHMARKS.md](docs/BENCHMARKS.md)** and **[docs/QUALITY.md](docs/QUALITY.md)**.
+> **Part of [`abliter8-ai/euroKitty`](https://github.com/abliter8-ai/euroKitty):** Want automatic GPU/UMA detection, one-command setup across AMD (`Gufo`, `faf`, `Crucible`) and NVIDIA (`Basalt`, `Strata`, `TensorFold`, `Hyperflare`, `llama.cpp`), or instant `omp` / Open WebUI wiring? Use the main **[euroKitty installer &amp; configurator](https://github.com/abliter8-ai/euroKitty)**. For measured Gufo HTTP throughput, load times, and KLD / perplexity comparisons, see **[docs/BENCHMARKS.md](docs/BENCHMARKS.md)** and **[docs/QUALITY.md](docs/QUALITY.md)**.
 
 <a name="what-it-does"></a>
 ## <img src="https://get.abliter8.ai/doc-assets/features-whatitdoes.png" alt="What it does" height="58">
@@ -119,6 +120,8 @@ Each decode or verification pass runs NemoChonk's 3-stream Wide Residual hyper-c
 - Stock [Gufo](https://github.com/gufo-org/gufo) `0.44.0` or newer with extension SDK (`ghcr.io/gufo-org/toolboxes/gufo-runtime:0.44.0` includes the SDK and ROCm toolchain out of the box; `api_version >= 0.3.120`).
 
 ### 1. Install the extension
+
+Install directly into stock Gufo below, or let **[`abliter8-ai/euroKitty`](https://github.com/abliter8-ai/euroKitty)** (`eurokitty detect && eurokitty install`) configure Gufo, weights, LoRA adapters, and client connections automatically:
 
 ```sh
 gufo extension install https://github.com/abliter8-ai/euroKitty-Gufo-extension --yes
@@ -244,5 +247,5 @@ Original code in this repository is released under the **MIT Licence** ([LICENSE
 
 <div align="center">
 <img src="https://get.abliter8.ai/doc-assets/a8-icon.png" alt="" width="44"><br/>
-<sub>Project source · <a href="https://github.com/abliter8-ai/euroKitty-Gufo-extension">github.com/abliter8-ai/euroKitty-Gufo-extension</a></sub>
+<sub>Main suite · <a href="https://github.com/abliter8-ai/euroKitty">github.com/abliter8-ai/euroKitty</a> &nbsp;·&nbsp; Gufo extension · <a href="https://github.com/abliter8-ai/euroKitty-Gufo-extension">github.com/abliter8-ai/euroKitty-Gufo-extension</a></sub>
 </div>

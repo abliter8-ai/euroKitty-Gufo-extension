@@ -1,5 +1,7 @@
 # NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 — Strix Halo (`gfx1151`) Benchmarks
 
+> Part of the **[`abliter8-ai/euroKitty`](https://github.com/abliter8-ai/euroKitty)** multi-platform NemoChonk Nano 95B-A7B installer and runtime suite.
+
 Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen AI Max+ 395 (`Radeon 8060S`, `gfx1151`, 40 CUs, LPDDR5X unified memory) running stock `gufo 0.44.0` (`6162ae2`) with the `nemochonk_exl3` extension module.
 
 ## Single User — Autoregressive (`pp2048 + tg128`)

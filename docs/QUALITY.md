@@ -1,5 +1,7 @@
 # Quantization Quality & Memory Sizing (`GSQ-RCO-EXL3`)
 
+> Part of the **[`abliter8-ai/euroKitty`](https://github.com/abliter8-ai/euroKitty)** multi-platform NemoChonk Nano 95B-A7B installer and runtime suite.
+
 This document summarises the measured divergence, perplexity, tool-calling reliability, and AMD Ryzen AI unified memory sizing of the three `abliter8-ai` mixed-width `GSQ-RCO-EXL3` (`mul1` trellis) checkpoints packaged in `models.lock.json` for `mistralai/NemoChonk-Nano-95B-A7B-Preview`.
 
 ## 1. Method: GSQ-RCO Sensitivity + Cross-Domain Routing -> Mixed-Width EXL3 (`mul1`)
