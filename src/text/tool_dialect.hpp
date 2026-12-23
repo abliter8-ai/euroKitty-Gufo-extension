@@ -22,7 +22,7 @@
 
 namespace gufo::ext::nemochonk_exl3::text::dialect {
 
-inline constexpr std::string_view kId = "nemochonk";
+inline constexpr std::string_view kId = "nemochonk_exl3";
 
 /// Streamed spellings of the call control tokens.
 inline constexpr std::string_view kCalls = "<[TOOL_CALLS]>";

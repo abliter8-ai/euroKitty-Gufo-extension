@@ -16,6 +16,12 @@
         "gguf"
       ]
     },
+    "exl3-302": {
+      "label": "GSQ-RCO-EXL3 3.02 bpw",
+      "requires": [
+        "gguf"
+      ]
+    },
     "exl3-218": {
       "label": "GSQ-RCO-EXL3 2.18 bpw",
       "requires": [

@@ -135,10 +135,10 @@ __device__ __forceinline__ void Wht128Signed(float v[4]) {
 
 __device__ __forceinline__ std::uint32_t HalfPairScaled(float a, float b,
                                                         float scale) {
-  std::uint32_t h;
-  asm("v_fma_mixlo_f16 %0, %1, %2, 0" : "=v"(h) : "v"(a), "v"(scale));
-  asm("v_fma_mixhi_f16 %0, %1, %2, 0" : "+v"(h) : "v"(b), "v"(scale));
-  return h;
+  const __half2 h = __floats2half2_rn(a * scale, b * scale);
+  std::uint32_t bits = 0;
+  __builtin_memcpy(&bits, &h, sizeof(bits));
+  return bits;
 }
 
 __device__ __forceinline__ float SignOfLane() {
@@ -146,23 +146,11 @@ __device__ __forceinline__ float SignOfLane() {
 }
 
 __device__ __forceinline__ std::uint32_t Mul1Product(std::uint32_t x) {
-  std::uint32_t hi;
-  std::uint32_t p;
-  asm("v_pk_mul_lo_u16 %0, %1, %2 op_sel_hi:[0,1]"
-      : "=v"(hi)
-      : "v"(x), "s"(0x83DC0000U));
-  asm("v_mad_u32_u16 %0, %1.l, 0xd12d, %2" : "=v"(p) : "v"(x), "v"(hi));
-  return p;
+  return (x & 0xFFFFU) * 0x83DCD12DU;
 }
 
 __device__ __forceinline__ std::uint32_t Mul1ProductHi(std::uint32_t x) {
-  std::uint32_t hi;
-  std::uint32_t p;
-  asm("v_pk_mul_lo_u16 %0, %1, %2 op_sel:[1,0] op_sel_hi:[1,1]"
-      : "=v"(hi)
-      : "v"(x), "s"(0x83DC0000U));
-  asm("v_mad_u32_u16 %0, %1.h, 0xd12d, %2" : "=v"(p) : "v"(x), "v"(hi));
-  return p;
+  return (x >> 16) * 0x83DCD12DU;
 }
 
 __device__ __forceinline__ __half2 Mul1Pair(std::uint32_t p0,

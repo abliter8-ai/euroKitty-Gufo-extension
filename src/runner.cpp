@@ -783,27 +783,43 @@ public:
       const std::uint64_t b1 = offs->items()[1].as_size();
       if (b1 < b0 || b1 > mapped.size() - 8 - hlen)
         throw std::invalid_argument("LoRA tensor out of bounds: " + name);
+      const std::size_t d0 = sh->items()[0].as_size();
+      const std::size_t d1 = sh->items()[1].as_size();
+      if (d0 == 0 || d1 == 0 || d0 > 1'000'000 || d1 > 1'000'000)
+        throw std::invalid_argument("invalid LoRA tensor shape: " + name);
       entries[name] = {meta.member_str("dtype"),
-                       static_cast<int>(sh->items()[0].as_size()),
-                       static_cast<int>(sh->items()[1].as_size()),
+                       static_cast<int>(d0),
+                       static_cast<int>(d1),
                        payload + b0, static_cast<std::size_t>(b1 - b0)};
     }
 
     auto to_fp32 = [](const RawEntry& e) -> std::vector<float> {
-      const std::size_t n = static_cast<std::size_t>(e.d0) * e.d1;
+      if (e.d0 <= 0 || e.d1 <= 0)
+        throw std::invalid_argument("invalid LoRA tensor shape");
+      std::size_t elem_bytes = 0;
+      if (e.dtype == "F32") {
+        elem_bytes = 4;
+      } else if (e.dtype == "BF16" || e.dtype == "F16") {
+        elem_bytes = 2;
+      } else {
+        throw std::invalid_argument("unsupported LoRA dtype: " + e.dtype);
+      }
+      const std::size_t n =
+          static_cast<std::size_t>(e.d0) * static_cast<std::size_t>(e.d1);
+      if (e.bytes % elem_bytes != 0 || e.bytes / elem_bytes != n)
+        throw std::invalid_argument(
+            "LoRA tensor byte length does not match shape/dtype: " + e.dtype);
       std::vector<float> out(n);
       if (e.dtype == "F32") {
-        std::memcpy(out.data(), e.ptr, n * 4);
+        std::memcpy(out.data(), e.ptr, e.bytes);
       } else if (e.dtype == "BF16") {
         const auto* p = reinterpret_cast<const std::uint16_t*>(e.ptr);
         for (std::size_t i = 0; i < n; ++i)
           out[i] = Bf16BitsToFloat(p[i]);
-      } else if (e.dtype == "F16") {
+      } else {
         const auto* p = reinterpret_cast<const std::uint16_t*>(e.ptr);
         for (std::size_t i = 0; i < n; ++i)
           out[i] = HalfToFloat(p[i]);
-      } else {
-        throw std::invalid_argument("unsupported LoRA dtype: " + e.dtype);
       }
       return out;
     };

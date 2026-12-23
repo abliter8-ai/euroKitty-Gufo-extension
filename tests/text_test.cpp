@@ -154,6 +154,7 @@ int main() {
   }
 
   // 3. Tool Dialect scanner (complete + partial streaming)
+  Require(dl::kId == "nemochonk_exl3", "tool dialect id matches extension name");
   std::vector<gufo::ext::ScannedToolCall> calls;
   std::vector<std::pair<std::size_t, std::size_t>> spans;
   const std::string streamed =

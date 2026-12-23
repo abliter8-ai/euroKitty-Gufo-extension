@@ -17,6 +17,12 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 | 32,768 | 1266.94 | N/A | N/A | 32.61 | N/A | N/A |
 <!-- /bench -->
 
+### GSQ-RCO-EXL3 3.02 bpw
+
+<!-- bench:single-ar-exl3-302 -->
+TODO
+<!-- /bench -->
+
 ### GSQ-RCO-EXL3 2.18 bpw
 
 <!-- bench:single-ar-exl3-218 -->
@@ -39,6 +45,12 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 | 4,096 | 1312.63 | 46.35 | N/A | N/A |
 | 16,384 | 1269.45 | 42.32 | N/A | N/A |
 | 32,768 | 1272.70 | 43.21 | N/A | N/A |
+<!-- /bench -->
+
+### GSQ-RCO-EXL3 3.02 bpw
+
+<!-- bench:single-drafter-exl3-302 -->
+TODO
 <!-- /bench -->
 
 ### GSQ-RCO-EXL3 2.18 bpw
@@ -65,6 +77,12 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 | 8 | 273.32 | N/A | N/A |
 <!-- /bench -->
 
+### GSQ-RCO-EXL3 3.02 bpw
+
+<!-- bench:multi-ar-exl3-302 -->
+TODO
+<!-- /bench -->
+
 ### GSQ-RCO-EXL3 2.18 bpw
 
 <!-- bench:multi-ar-exl3-218 -->
@@ -87,6 +105,12 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 | 2 | 96.67 | N/A | N/A |
 | 4 | 194.41 | N/A | N/A |
 | 8 | 385.30 | N/A | N/A |
+<!-- /bench -->
+
+### GSQ-RCO-EXL3 3.02 bpw
+
+<!-- bench:multi-drafter-exl3-302 -->
+TODO
 <!-- /bench -->
 
 ### GSQ-RCO-EXL3 2.18 bpw
@@ -117,6 +141,12 @@ Measured end-to-end over HTTP with Gufo's `model-bench.py` harness on AMD Ryzen 
 | NemoChonk Nano 95B-A7B GSQ-RCO-EXL3 3.16 bpw AR<br>Workload | Gufo GiB | llama.cpp GiB | Gain |
 | --- | ---: | ---: | ---: |
 | pp2048 + tg128 | 49.20 | N/A | N/A |
+<!-- /bench -->
+
+### GSQ-RCO-EXL3 3.02 bpw
+
+<!-- bench:memory-exl3-302 -->
+TODO
 <!-- /bench -->
 
 ### GSQ-RCO-EXL3 2.18 bpw
