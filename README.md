@@ -6,14 +6,14 @@
 
 **Native mixed-width `GSQ-RCO-EXL3` (`1.5–8.0 bpw`) inference, `s125` MTP speculative decoding, Pixtral vision, and rank-3 PEFT LoRA support for NemoChonk Nano 95B-A7B on AMD Ryzen AI (`gfx1151` &amp; `gfx1150`) inside stock Gufo.**
 
-<sub>Out-of-tree Gufo extension (`api_version >= 0.3.120`) · part of the <a href="https://github.com/abliter8-ai/euroKitty"><b>euroKitty</b></a> multi-platform NemoChonk Nano 95B-A7B suite · coexists cleanly alongside built-in `gguf:nemochonk` with zero binary patches.</sub>
+<sub>Out-of-tree Gufo extension (`api_version >= 0.3.120, < 0.3.123`) · part of the <a href="https://github.com/abliter8-ai/euroKitty"><b>euroKitty</b></a> multi-platform NemoChonk Nano 95B-A7B suite · coexists cleanly alongside built-in `gguf:nemochonk` with zero binary patches.</sub>
 
 <br/>
 
 [![euroKitty](https://img.shields.io/badge/euroKitty-main_repo-FF093A?style=for-the-badge&labelColor=0D0D0D)](https://github.com/abliter8-ai/euroKitty)
 ![ROCm HIP](https://img.shields.io/badge/ROCm_HIP-gfx1151_·_gfx1150-FF093A?style=for-the-badge&logo=amd&logoColor=white)
-![Gufo SDK](https://img.shields.io/badge/Gufo_SDK-0.3.120+-FF093A?style=for-the-badge&labelColor=0D0D0D)
-![MTP Decode](https://img.shields.io/badge/MTP_decode-47--58_tok%2Fs-FF093A?style=for-the-badge&labelColor=0D0D0D)
+![Gufo SDK](https://img.shields.io/badge/Gufo_SDK-0.3.120--0.3.122-FF093A?style=for-the-badge&labelColor=0D0D0D)
+![MTP Decode](https://img.shields.io/badge/MTP_decode-47--53_tok%2Fs-FF093A?style=for-the-badge&labelColor=0D0D0D)
 ![32GB Gate](https://img.shields.io/badge/32_GB_UMA-26.5_GiB_resident-FF093A?style=for-the-badge&labelColor=0D0D0D)
 ![Vision](https://img.shields.io/badge/Pixtral_vision-6_bpw_built--in-FF093A?style=for-the-badge&labelColor=0D0D0D)
 ![Licence](https://img.shields.io/badge/Licence-MIT_·_Apache--2.0-FF093A?style=for-the-badge)
@@ -108,16 +108,16 @@ Each decode or verification pass runs NemoChonk's 3-stream Wide Residual hyper-c
 
 | Locked Model ID | Hugging Face Checkpoint | Avg `bpw` | Disk Size | Resident UMA (`32K` ctx + Q8 cache) | Target Tier |
 |---|---|---:|---:|---:|---|
-| `nemochonk-exl3-3.16bpw` | [`abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw`](https://huggingface.co/abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw) | `3.16` | `42.3 GB` | `49.2 GiB` (`39.7 GiB` Q8 cache off) | **64–128 GB** quality flagship (`>=2.5 bpw` expert floor) |
-| `nemochonk-exl3-3.02bpw` | [`abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw`](https://huggingface.co/abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw) | `3.02` | `40.9 GB` | `~47.9 GiB` (`~38.4 GiB` Q8 cache off) | **64–128 GB** compact `8 bpw` head variant |
-| `nemochonk-exl3-2.18bpw` | [`abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw`](https://huggingface.co/abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw) | `2.18` | `30.5 GB` | `38.2 GiB` (**`26.5 GiB`** in `32 GB` mode) | **32 GB** RAM-resident &amp; **64 GB** deep-context tier |
+| `nemochonk-exl3-3.16bpw` | [`abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw`](https://huggingface.co/abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw) | `3.16` | `42.3 GB` | `47.5 GiB` (`39.7 GiB` Q8 cache off) | **64–128 GB** quality flagship (`>=2.5 bpw` expert floor) |
+| `nemochonk-exl3-3.02bpw` | [`abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw`](https://huggingface.co/abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw) | `3.02` | `40.9 GB` | `46.2 GiB` (`~38.4 GiB` Q8 cache off) | **64–128 GB** compact `8 bpw` head variant |
+| `nemochonk-exl3-2.18bpw` | [`abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw`](https://huggingface.co/abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw) | `2.18` | `30.5 GB` | `36.9 GiB` (**`26.5 GiB`** in `32 GB` mode) | **32 GB** RAM-resident &amp; **64 GB** deep-context tier |
 
 <a name="how-to-start"></a>
 ## <img src="https://get.abliter8.ai/doc-assets/quickstart.png" alt="How to start" height="58">
 
 ### Prerequisites
 - Linux x86_64 with AMD ROCm / `/dev/kfd` + `/dev/dri` access (`gfx1151` Strix Halo and `gfx1150` Strix Point both tested on physical silicon).
-- Stock [Gufo](https://github.com/gufo-org/gufo) `0.44.0` or newer with extension SDK (`ghcr.io/gufo-org/toolboxes/gufo-runtime:0.44.0` includes the SDK and ROCm toolchain out of the box; `api_version >= 0.3.120`).
+- Stock [Gufo](https://github.com/gufo-org/gufo) `0.44.0` or newer with extension SDK (`ghcr.io/gufo-org/toolboxes/gufo-runtime:0.44.0` includes the SDK and ROCm toolchain out of the box; `api_version >= 0.3.120, < 0.3.123`).
 
 ### 1. Install the extension
 
@@ -212,13 +212,13 @@ In a `512`-expert Latent MoE (`top-10` active per token), expert activation foll
 - On the `32 GB` tier, **`nemochonk-exl3-2.18bpw`** cuts median KLD by **`-28.3%` in-domain** and **`-33.1%` on WikiText-2** relative to uniform `sc_2.12bpw`.
 
 ### Measured `gfx1151` &amp; `gfx1150` performance highlights (`gufo 0.44.0`)
-- **Strix Halo (`gfx1151`, Radeon 8060S 40 CUs, `256 GB/s` LPDDR5X-8000) — single-user `s125` MTP (`pp2048 + tg128`, `0..32K` depth):** **`47.0–49.0 tok/s`** on `2.18 bpw` (**`57.5 tok/s`** at `pp1024`; `36.7–37.3 tok/s` AR; `1,226–1,421 tok/s` prefill) and **`42.3–46.8 tok/s`** on `3.16 bpw` (**`47.9 tok/s`** at `pp1024`; `32.6–33.7 tok/s` AR; `1,267–1,404 tok/s` prefill).
-- **Strix Halo (`gfx1151`) — multi-user `C=8` HTTP `model-bench.py` (`pp1024 + tg128`, `100%` greedy parity):** **`458.37 tok/s` MTP** (`300.08 tok/s` AR) `model-bench` active-rate sum (`57.7 tok/s` wall-clock serial `C=8` aggregate) on `2.18 bpw` and **`385.30 tok/s` MTP** (`273.32 tok/s` AR; `48.5 tok/s` wall-clock aggregate) on `3.16 bpw` (full `C=1..8` tables in **[docs/BENCHMARKS.md](docs/BENCHMARKS.md)**).
+- **Strix Halo (`gfx1151`, Radeon 8060S 40 CUs, `256 GB/s` LPDDR5X-8000) — single-user `s125` MTP (`pp2048 + tg128`, `0..32K` depth):** **`48.2–51.0 tok/s`** on `2.18 bpw` (**`50.7 tok/s`** at `pp1024`; `36.9–37.6 tok/s` AR; `1,298–1,481 tok/s` prefill), **`41.0–48.2 tok/s`** on `3.02 bpw` (**`53.2 tok/s`** at `pp1024`; `32.6–33.1 tok/s` AR; `1,277–1,463 tok/s` prefill), and **`43.6–46.5 tok/s`** on `3.16 bpw` (**`47.4 tok/s`** at `pp1024`; `33.5–34.0 tok/s` AR; `1,284–1,466 tok/s` prefill).
+- **Strix Halo (`gfx1151`) — multi-user `C=8` HTTP `model-bench.py` (`pp1024 + tg128`, `100%` greedy parity):** **`405.35 tok/s` MTP** (`306.09 tok/s` AR) `model-bench` active-rate sum on `2.18 bpw`, **`425.23 tok/s` MTP** (`270.36 tok/s` AR) on `3.02 bpw`, and **`380.04 tok/s` MTP** (`276.55 tok/s` AR) on `3.16 bpw` (full `C=1..8` tables in **[docs/BENCHMARKS.md](docs/BENCHMARKS.md)**).
 - **Strix Point mini-PC (`gfx1150`, Ryzen AI 9 HX 370 / Radeon 890M 16 CUs, `76.8 GB/s` dual-channel DDR5-4800 SO-DIMMs, stock `28.74 GiB` GTT pool under shared host VM load):** **`2.18 bpw`** + `s125` MTP + built-in `6 bpw` Pixtral vision fits inside **`28.26 GiB` GTT** (`27.34 GiB` plain AR) with zero BIOS or GRUB `amdgpu.gttsize` edits, `100%` bit-exact `AR == s125 MTP` SHA-256 greedy parity, **`204.4–213.6 tok/s` prompt prefill** (`1.3K–3.5K` tokens), **`6.28 tok/s` sustained `s125` MTP Python code decode** (`94.3%` draft acceptance, **`11.8 tok/s` cool burst**, `5.45 tok/s` V15 tool calling, `4.58–5.13 tok/s` long-context summary, vs `2.93–3.42 tok/s` sustained / `6.78 tok/s` cool-burst AR).
 
 ### Honest limitations
 - **Extreme `1%` rare-token tail (`P99` KLD):** Tokens routing heavily into the coldest `46%` (`2.5 bpw`) specialists show higher `P99` KLD than uniform `3.0 bpw` experts (`0.2626` vs `0.2278` in-domain; `0.3030` vs `0.2056` WikiText-2). Full breakdown in **[docs/QUALITY.md](docs/QUALITY.md)**.
-- **Cold load repacking:** Repacking safetensors tiles into `Exl3FrontTile` device order takes `28.29 s` cold on `2.18 bpw` (`3.61 s` warm) and `31.82 s` cold on `3.16 bpw` on Strix Halo (`72.8–77.9 s` on DDR5-4800 Strix Point).
+- **Cold load repacking:** Repacking safetensors tiles into `Exl3FrontTile` device order takes `25.41 s` cold on `2.18 bpw`, `29.48 s` on `3.02 bpw`, and `24.44 s` on `3.16 bpw` on Strix Halo (`72.8–77.9 s` on DDR5-4800 Strix Point).
 - **ROCm RDNA 3.5 scope:** Kernels use wave32 RDNA 3.5 DPP/permlane and `wmma_f32_16x16x16_{f16,bf16}_w32` / `wmma_i32_16x16x16_iu8_w32` intrinsics (`gfx1151` and `gfx1150` both verified on physical silicon). CDNA (`gfx90a`/`gfx942`, wave64) and RDNA 2 (`gfx1030`, no WMMA) are intentionally not targeted.
 
 <a name="contributing"></a>

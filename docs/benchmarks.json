@@ -1,13 +1,16 @@
 {
   "schema": "gufo-benchmarks/2",
   "model": {
-    "id": "nemochonk-exl3",
-    "name": "NemoChonk Nano 95B-A7B",
+    "id": "nemochonk-exl3-3.16bpw",
+    "name": "NemoChonk Nano 95B-A7B GSQ-RCO-EXL3",
     "category": "llm",
-    "summary": "NemoChonk Nano 95B-A7B mixed-width GSQ-RCO-EXL3 (3.16 bpw and 2.18 bpw) served by Gufo with the nemochonk_exl3 extension and embedded s125 BF16 MTP drafting, measured over HTTP on Strix Halo (gfx1151).",
+    "summary": "NemoChonk Nano 95B-A7B mixed-width GSQ-RCO-EXL3 (3.16 bpw, 3.02 bpw, and 2.18 bpw) served by Gufo with the nemochonk_exl3 extension and embedded s125 BF16 MTP drafting, measured over HTTP on Strix Halo (gfx1151).",
     "variants": {
       "exl3-316": {
         "label": "GSQ-RCO-EXL3 3.16 bpw"
+      },
+      "exl3-302": {
+        "label": "GSQ-RCO-EXL3 3.02 bpw"
       },
       "exl3-218": {
         "label": "GSQ-RCO-EXL3 2.18 bpw"
@@ -16,7 +19,7 @@
     "short": "NemoChonk Nano EXL3",
     "class": "large-moe",
     "format": "Mixed-width GSQ-RCO-EXL3 safetensors (mul1 trellis), embedded s125 BF16 MTP overlay and 6 bpw EXL3 Pixtral vision",
-    "max_context": 1048576,
+    "max_context": 32768,
     "drafter": "mtp"
   },
   "hosts": {
@@ -46,24 +49,24 @@
       "role": "subject"
     },
     "llama.cpp": {
-      "name": "llama.cpp",
+      "name": "llama.cpp (b13565)",
       "role": "reference",
       "homepage": "https://github.com/ggml-org/llama.cpp"
     }
   },
   "runs": {
-    "gufo-2026-12-21-6162ae2b-memory-exl3-316": {
+    "gufo-2026-12-23-6162ae2b-memory-exl3-316": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "command": [
         "gufo",
         "serve",
         "--port",
-        "57751",
+        "35321",
         "--sessions",
         "1",
         "llm",
@@ -80,26 +83,62 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
         "peak device-global hipMemGetInfo used bytes (total - free), sampled every 250 ms during the request; idle_gib is the same counter before the server started",
         "server mode: ar"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-memory-exl3-218": {
+    "gufo-2026-12-23-6162ae2b-memory-exl3-302": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "command": [
         "gufo",
         "serve",
         "--port",
-        "42381",
+        "58735",
+        "--sessions",
+        "1",
+        "llm",
+        "--model",
+        "abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw",
+        "--context",
+        "32768",
+        "--served-model-name",
+        "bench",
+        "--think",
+        "off",
+        "--max-pending-per-client",
+        "8"
+      ],
+      "extension": {
+        "name": "nemochonk_exl3",
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
+      },
+      "notes": [
+        "peak device-global hipMemGetInfo used bytes (total - free), sampled every 250 ms during the request; idle_gib is the same counter before the server started",
+        "server mode: ar"
+      ]
+    },
+    "gufo-2026-12-23-6162ae2b-memory-exl3-218": {
+      "engine": "gufo",
+      "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+      "dirty": false,
+      "build": "nix-release",
+      "date": "2026-12-23",
+      "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
+      "command": [
+        "gufo",
+        "serve",
+        "--port",
+        "43963",
         "--sessions",
         "1",
         "llm",
@@ -116,206 +155,296 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
         "peak device-global hipMemGetInfo used bytes (total - free), sampled every 250 ms during the request; idle_gib is the same counter before the server started",
         "server mode: ar"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-316-ar": {
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-316-ar": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 59023 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "gufo serve --port 51657 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
         "one server for every concurrency level",
         "warm-up: 1 discarded round(s) of C1 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-218-ar": {
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-302-ar": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 40765 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "gufo serve --port 51295 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
         "one server for every concurrency level",
         "warm-up: 1 discarded round(s) of C1 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-316-mtp": {
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-218-ar": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 37639 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
+        "gufo serve --port 56019 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "one server for every concurrency level",
+        "warm-up: 1 discarded round(s) of C1 on this server before timing, each prepared like the timed cohort"
+      ]
+    },
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-316-mtp": {
+      "engine": "gufo",
+      "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+      "dirty": false,
+      "build": "nix-release",
+      "date": "2026-12-23",
+      "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
+      "extension": {
+        "name": "nemochonk_exl3",
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
+      },
+      "notes": [
+        "gufo serve --port 45929 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
         "fresh server per concurrency level",
         "warm-up: 1 discarded round(s) of C1 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-316-mtp-2": {
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-316-mtp-2": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 35189 --sessions 2 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
+        "gufo serve --port 48713 --sessions 2 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
         "fresh server per concurrency level",
         "warm-up: 1 discarded round(s) of C2 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-316-mtp-3": {
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-316-mtp-3": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 41075 --sessions 4 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
+        "gufo serve --port 40523 --sessions 4 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
         "fresh server per concurrency level",
         "warm-up: 1 discarded round(s) of C4 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-316-mtp-4": {
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-316-mtp-4": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 60923 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
+        "gufo serve --port 44487 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
         "fresh server per concurrency level",
         "warm-up: 1 discarded round(s) of C8 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-218-mtp": {
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-302-mtp": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 59651 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
+        "gufo serve --port 35661 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
         "fresh server per concurrency level",
         "warm-up: 1 discarded round(s) of C1 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-218-mtp-2": {
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-302-mtp-2": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 37587 --sessions 2 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
+        "gufo serve --port 36913 --sessions 2 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
         "fresh server per concurrency level",
         "warm-up: 1 discarded round(s) of C2 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-218-mtp-3": {
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-302-mtp-3": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 52497 --sessions 4 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
+        "gufo serve --port 59315 --sessions 4 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
         "fresh server per concurrency level",
         "warm-up: 1 discarded round(s) of C4 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-218-mtp-4": {
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-302-mtp-4": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 36459 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
+        "gufo serve --port 42305 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
         "fresh server per concurrency level",
         "warm-up: 1 discarded round(s) of C8 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-loading": {
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-218-mtp": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
+      "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
+      "extension": {
+        "name": "nemochonk_exl3",
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
+      },
+      "notes": [
+        "gufo serve --port 38531 --sessions 1 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
+        "fresh server per concurrency level",
+        "warm-up: 1 discarded round(s) of C1 on this server before timing, each prepared like the timed cohort"
+      ]
+    },
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-218-mtp-2": {
+      "engine": "gufo",
+      "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+      "dirty": false,
+      "build": "nix-release",
+      "date": "2026-12-23",
+      "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
+      "extension": {
+        "name": "nemochonk_exl3",
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
+      },
+      "notes": [
+        "gufo serve --port 50917 --sessions 2 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
+        "fresh server per concurrency level",
+        "warm-up: 1 discarded round(s) of C2 on this server before timing, each prepared like the timed cohort"
+      ]
+    },
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-218-mtp-3": {
+      "engine": "gufo",
+      "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+      "dirty": false,
+      "build": "nix-release",
+      "date": "2026-12-23",
+      "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
+      "extension": {
+        "name": "nemochonk_exl3",
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
+      },
+      "notes": [
+        "gufo serve --port 49579 --sessions 4 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
+        "fresh server per concurrency level",
+        "warm-up: 1 discarded round(s) of C4 on this server before timing, each prepared like the timed cohort"
+      ]
+    },
+    "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-218-mtp-4": {
+      "engine": "gufo",
+      "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+      "dirty": false,
+      "build": "nix-release",
+      "date": "2026-12-23",
+      "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
+      "extension": {
+        "name": "nemochonk_exl3",
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
+      },
+      "notes": [
+        "gufo serve --port 35209 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8 --speculative mtp",
+        "fresh server per concurrency level",
+        "warm-up: 1 discarded round(s) of C8 on this server before timing, each prepared like the timed cohort"
+      ]
+    },
+    "gufo-2026-12-23-6162ae2b-loading": {
+      "engine": "gufo",
+      "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+      "dirty": false,
+      "build": "nix-release",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "command": [
         "gufo",
         "serve",
         "--port",
-        "36121",
+        "33773",
         "--sessions",
         "1",
         "llm",
@@ -334,26 +463,26 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
         "file cache reset before each launch with the supplied --drop-caches command",
         "readiness = HTTP 200 on /ready"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-single-ar-exl3-316": {
+    "gufo-2026-12-23-6162ae2b-single-ar-exl3-316": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "command": [
         "gufo",
         "serve",
         "--port",
-        "38879",
+        "46785",
         "--sessions",
         "1",
         "llm",
@@ -370,8 +499,8 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
         "pp2048/tg128; depth is a cached conversation prefix of synthetic text, one text cut at every depth (8-token reply); measured turn task is recorded per row; tolerance max(32, 0.500%) on cache_n and prompt_n; actual counts per sample in rows",
@@ -379,18 +508,55 @@
         "warm-up: 1 discarded request(s) of the timed shape at each depth before its 1 timed repetition(s)"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-single-ar-exl3-218": {
+    "gufo-2026-12-23-6162ae2b-single-ar-exl3-302": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "command": [
         "gufo",
         "serve",
         "--port",
-        "51965",
+        "52273",
+        "--sessions",
+        "1",
+        "llm",
+        "--model",
+        "abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw",
+        "--context",
+        "36864",
+        "--served-model-name",
+        "bench",
+        "--think",
+        "off",
+        "--max-pending-per-client",
+        "8"
+      ],
+      "extension": {
+        "name": "nemochonk_exl3",
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
+      },
+      "notes": [
+        "pp2048/tg128; depth is a cached conversation prefix of synthetic text, one text cut at every depth (8-token reply); measured turn task is recorded per row; tolerance max(32, 0.500%) on cache_n and prompt_n; actual counts per sample in rows",
+        "synthetic text: 1.170 tokens/word, template overhead 15 tokens",
+        "warm-up: 1 discarded request(s) of the timed shape at each depth before its 1 timed repetition(s)"
+      ]
+    },
+    "gufo-2026-12-23-6162ae2b-single-ar-exl3-218": {
+      "engine": "gufo",
+      "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+      "dirty": false,
+      "build": "nix-release",
+      "date": "2026-12-23",
+      "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
+      "command": [
+        "gufo",
+        "serve",
+        "--port",
+        "56561",
         "--sessions",
         "1",
         "llm",
@@ -407,8 +573,8 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
         "pp2048/tg128; depth is a cached conversation prefix of synthetic text, one text cut at every depth (8-token reply); measured turn task is recorded per row; tolerance max(32, 0.500%) on cache_n and prompt_n; actual counts per sample in rows",
@@ -416,18 +582,18 @@
         "warm-up: 1 discarded request(s) of the timed shape at each depth before its 1 timed repetition(s)"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-single-drafter-exl3-316": {
+    "gufo-2026-12-23-6162ae2b-single-drafter-exl3-316": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "command": [
         "gufo",
         "serve",
         "--port",
-        "40037",
+        "36633",
         "--sessions",
         "1",
         "llm",
@@ -446,8 +612,8 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
         "pp2048/tg128; depth is a cached conversation prefix of synthetic text, one text cut at every depth (8-token reply); measured turn task is recorded per row; tolerance max(32, 0.500%) on cache_n and prompt_n; actual counts per sample in rows",
@@ -455,18 +621,57 @@
         "warm-up: 1 discarded request(s) of the timed shape at each depth before its 1 timed repetition(s)"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-single-drafter-exl3-218": {
+    "gufo-2026-12-23-6162ae2b-single-drafter-exl3-302": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "command": [
         "gufo",
         "serve",
         "--port",
-        "53525",
+        "59317",
+        "--sessions",
+        "1",
+        "llm",
+        "--model",
+        "abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw",
+        "--context",
+        "36864",
+        "--served-model-name",
+        "bench",
+        "--think",
+        "off",
+        "--max-pending-per-client",
+        "8",
+        "--speculative",
+        "mtp"
+      ],
+      "extension": {
+        "name": "nemochonk_exl3",
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
+      },
+      "notes": [
+        "pp2048/tg128; depth is a cached conversation prefix of synthetic text, one text cut at every depth (8-token reply); measured turn task is recorded per row; tolerance max(32, 0.500%) on cache_n and prompt_n; actual counts per sample in rows",
+        "synthetic text: 1.170 tokens/word, template overhead 15 tokens",
+        "warm-up: 1 discarded request(s) of the timed shape at each depth before its 1 timed repetition(s)"
+      ]
+    },
+    "gufo-2026-12-23-6162ae2b-single-drafter-exl3-218": {
+      "engine": "gufo",
+      "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+      "dirty": false,
+      "build": "nix-release",
+      "date": "2026-12-23",
+      "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
+      "command": [
+        "gufo",
+        "serve",
+        "--port",
+        "55239",
         "--sessions",
         "1",
         "llm",
@@ -485,8 +690,8 @@
       ],
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
         "pp2048/tg128; depth is a cached conversation prefix of synthetic text, one text cut at every depth (8-token reply); measured turn task is recorded per row; tolerance max(32, 0.500%) on cache_n and prompt_n; actual counts per sample in rows",
@@ -494,146 +699,218 @@
         "warm-up: 1 discarded request(s) of the timed shape at each depth before its 1 timed repetition(s)"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-ar-exl3-316-ar": {
+    "gufo-2026-12-23-6162ae2b-multi-ar-exl3-316-ar": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 51055 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "gufo serve --port 57415 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
         "one server for every concurrency level",
         "warm-up: 1 discarded round(s) of C1 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-ar-exl3-316-ar-2": {
+    "gufo-2026-12-23-6162ae2b-multi-ar-exl3-316-ar-2": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 51055 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "gufo serve --port 57415 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
         "one server for every concurrency level",
         "warm-up: 1 discarded round(s) of C2 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-ar-exl3-316-ar-3": {
+    "gufo-2026-12-23-6162ae2b-multi-ar-exl3-316-ar-3": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 51055 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "gufo serve --port 57415 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
         "one server for every concurrency level",
         "warm-up: 1 discarded round(s) of C4 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-ar-exl3-316-ar-4": {
+    "gufo-2026-12-23-6162ae2b-multi-ar-exl3-316-ar-4": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 51055 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "gufo serve --port 57415 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
         "one server for every concurrency level",
         "warm-up: 1 discarded round(s) of C8 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-ar-exl3-218-ar": {
+    "gufo-2026-12-23-6162ae2b-multi-ar-exl3-302-ar": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 53273 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "gufo serve --port 55503 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
         "one server for every concurrency level",
         "warm-up: 1 discarded round(s) of C1 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-ar-exl3-218-ar-2": {
+    "gufo-2026-12-23-6162ae2b-multi-ar-exl3-302-ar-2": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 53273 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "gufo serve --port 55503 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
         "one server for every concurrency level",
         "warm-up: 1 discarded round(s) of C2 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-ar-exl3-218-ar-3": {
+    "gufo-2026-12-23-6162ae2b-multi-ar-exl3-302-ar-3": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 53273 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "gufo serve --port 55503 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
         "one server for every concurrency level",
         "warm-up: 1 discarded round(s) of C4 on this server before timing, each prepared like the timed cohort"
       ]
     },
-    "gufo-2026-12-21-6162ae2b-multi-ar-exl3-218-ar-4": {
+    "gufo-2026-12-23-6162ae2b-multi-ar-exl3-302-ar-4": {
       "engine": "gufo",
       "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
       "dirty": false,
       "build": "nix-release",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
       "extension": {
         "name": "nemochonk_exl3",
-        "version": "0.1.1",
-        "revision": "08edd0d4d343f10bbf98c2286bd7a1097b9fdce9"
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
       },
       "notes": [
-        "gufo serve --port 53273 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "gufo serve --port 55503 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "one server for every concurrency level",
+        "warm-up: 1 discarded round(s) of C8 on this server before timing, each prepared like the timed cohort"
+      ]
+    },
+    "gufo-2026-12-23-6162ae2b-multi-ar-exl3-218-ar": {
+      "engine": "gufo",
+      "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+      "dirty": false,
+      "build": "nix-release",
+      "date": "2026-12-23",
+      "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
+      "extension": {
+        "name": "nemochonk_exl3",
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
+      },
+      "notes": [
+        "gufo serve --port 35423 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "one server for every concurrency level",
+        "warm-up: 1 discarded round(s) of C1 on this server before timing, each prepared like the timed cohort"
+      ]
+    },
+    "gufo-2026-12-23-6162ae2b-multi-ar-exl3-218-ar-2": {
+      "engine": "gufo",
+      "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+      "dirty": false,
+      "build": "nix-release",
+      "date": "2026-12-23",
+      "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
+      "extension": {
+        "name": "nemochonk_exl3",
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
+      },
+      "notes": [
+        "gufo serve --port 35423 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "one server for every concurrency level",
+        "warm-up: 1 discarded round(s) of C2 on this server before timing, each prepared like the timed cohort"
+      ]
+    },
+    "gufo-2026-12-23-6162ae2b-multi-ar-exl3-218-ar-3": {
+      "engine": "gufo",
+      "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+      "dirty": false,
+      "build": "nix-release",
+      "date": "2026-12-23",
+      "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
+      "extension": {
+        "name": "nemochonk_exl3",
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
+      },
+      "notes": [
+        "gufo serve --port 35423 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
+        "one server for every concurrency level",
+        "warm-up: 1 discarded round(s) of C4 on this server before timing, each prepared like the timed cohort"
+      ]
+    },
+    "gufo-2026-12-23-6162ae2b-multi-ar-exl3-218-ar-4": {
+      "engine": "gufo",
+      "version": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+      "dirty": false,
+      "build": "nix-release",
+      "date": "2026-12-23",
+      "host": "2e365a65bba0920ab565a1d6252575fdcbc7d4825fff52523e8fb16ce38631a4",
+      "extension": {
+        "name": "nemochonk_exl3",
+        "version": "0.1.3",
+        "revision": "2bb649e37d8f1f3ae3875f3a52d27e43d82af388"
+      },
+      "notes": [
+        "gufo serve --port 35423 --sessions 8 llm --model abliter8-ai__NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw --context 4096 --served-model-name bench --think off --max-pending-per-client 8",
         "one server for every concurrency level",
         "warm-up: 1 discarded round(s) of C8 on this server before timing, each prepared like the timed cohort"
       ]
@@ -665,15 +942,15 @@
             "depth": 0
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-ar-exl3-316",
+          "run": "gufo-2026-12-23-6162ae2b-single-ar-exl3-316",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1404.21,
+              "value": 1465.72,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 33.74,
+              "value": 34.04,
               "sd": null,
               "n": 1
             }
@@ -685,15 +962,15 @@
             "depth": 4096
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-ar-exl3-316",
+          "run": "gufo-2026-12-23-6162ae2b-single-ar-exl3-316",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1319.01,
+              "value": 1384.35,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 33.24,
+              "value": 33.94,
               "sd": null,
               "n": 1
             }
@@ -705,15 +982,15 @@
             "depth": 16384
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-ar-exl3-316",
+          "run": "gufo-2026-12-23-6162ae2b-single-ar-exl3-316",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1292.88,
+              "value": 1354.41,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 33.15,
+              "value": 33.75,
               "sd": null,
               "n": 1
             }
@@ -725,15 +1002,15 @@
             "depth": 32768
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-ar-exl3-316",
+          "run": "gufo-2026-12-23-6162ae2b-single-ar-exl3-316",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1266.94,
+              "value": 1324.15,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 32.61,
+              "value": 33.47,
               "sd": null,
               "n": 1
             }
@@ -745,7 +1022,7 @@
             "depth": 0
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -754,7 +1031,7 @@
             "depth": 4096
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -763,7 +1040,7 @@
             "depth": 16384
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -772,7 +1049,144 @@
             "depth": 32768
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        }
+      ]
+    },
+    {
+      "id": "single-ar-exl3-302",
+      "title": "Single user, autoregressive",
+      "variant": "exl3-302",
+      "fixed": {
+        "prompt_tokens": 2048,
+        "output_tokens": 128,
+        "concurrency": 1,
+        "mode": "ar"
+      },
+      "axes": [
+        "depth"
+      ],
+      "metrics": [
+        "prefill_tok_s",
+        "decode_tok_s"
+      ],
+      "compare": "llama.cpp",
+      "results": [
+        {
+          "engine": "gufo",
+          "params": {
+            "depth": 0
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-single-ar-exl3-302",
+          "metrics": {
+            "prefill_tok_s": {
+              "value": 1462.96,
+              "sd": null,
+              "n": 1
+            },
+            "decode_tok_s": {
+              "value": 33.14,
+              "sd": null,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "depth": 4096
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-single-ar-exl3-302",
+          "metrics": {
+            "prefill_tok_s": {
+              "value": 1382.78,
+              "sd": null,
+              "n": 1
+            },
+            "decode_tok_s": {
+              "value": 33.05,
+              "sd": null,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "depth": 16384
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-single-ar-exl3-302",
+          "metrics": {
+            "prefill_tok_s": {
+              "value": 1351.33,
+              "sd": null,
+              "n": 1
+            },
+            "decode_tok_s": {
+              "value": 32.99,
+              "sd": null,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "depth": 32768
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-single-ar-exl3-302",
+          "metrics": {
+            "prefill_tok_s": {
+              "value": 1323.15,
+              "sd": null,
+              "n": 1
+            },
+            "decode_tok_s": {
+              "value": 32.64,
+              "sd": null,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "depth": 0
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "depth": 4096
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "depth": 16384
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "depth": 32768
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         }
       ]
@@ -802,15 +1216,15 @@
             "depth": 0
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-ar-exl3-218",
+          "run": "gufo-2026-12-23-6162ae2b-single-ar-exl3-218",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1420.96,
+              "value": 1481.12,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 37.34,
+              "value": 37.63,
               "sd": null,
               "n": 1
             }
@@ -822,15 +1236,15 @@
             "depth": 4096
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-ar-exl3-218",
+          "run": "gufo-2026-12-23-6162ae2b-single-ar-exl3-218",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1359.85,
+              "value": 1399.6,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 37.24,
+              "value": 37.46,
               "sd": null,
               "n": 1
             }
@@ -842,15 +1256,15 @@
             "depth": 16384
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-ar-exl3-218",
+          "run": "gufo-2026-12-23-6162ae2b-single-ar-exl3-218",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1309.32,
+              "value": 1367.77,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 36.65,
+              "value": 37.32,
               "sd": null,
               "n": 1
             }
@@ -862,15 +1276,15 @@
             "depth": 32768
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-ar-exl3-218",
+          "run": "gufo-2026-12-23-6162ae2b-single-ar-exl3-218",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1290.05,
+              "value": 1336.16,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 36.7,
+              "value": 36.94,
               "sd": null,
               "n": 1
             }
@@ -882,7 +1296,7 @@
             "depth": 0
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -891,7 +1305,7 @@
             "depth": 4096
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -900,7 +1314,7 @@
             "depth": 16384
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -909,7 +1323,7 @@
             "depth": 32768
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         }
       ]
@@ -942,15 +1356,15 @@
             "workload": "mixed"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-drafter-exl3-316",
+          "run": "gufo-2026-12-23-6162ae2b-single-drafter-exl3-316",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1396.61,
+              "value": 1416.78,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 46.82,
+              "value": 46.46,
               "sd": null,
               "n": 1
             }
@@ -963,15 +1377,15 @@
             "workload": "mixed"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-drafter-exl3-316",
+          "run": "gufo-2026-12-23-6162ae2b-single-drafter-exl3-316",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1312.63,
+              "value": 1350.09,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 46.35,
+              "value": 45.69,
               "sd": null,
               "n": 1
             }
@@ -984,15 +1398,15 @@
             "workload": "mixed"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-drafter-exl3-316",
+          "run": "gufo-2026-12-23-6162ae2b-single-drafter-exl3-316",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1269.45,
+              "value": 1318.0,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 42.32,
+              "value": 44.0,
               "sd": null,
               "n": 1
             }
@@ -1005,15 +1419,15 @@
             "workload": "mixed"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-drafter-exl3-316",
+          "run": "gufo-2026-12-23-6162ae2b-single-drafter-exl3-316",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1272.7,
+              "value": 1284.32,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 43.21,
+              "value": 43.56,
               "sd": null,
               "n": 1
             }
@@ -1026,7 +1440,7 @@
             "workload": "mixed"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1036,7 +1450,7 @@
             "workload": "mixed"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1046,7 +1460,7 @@
             "workload": "mixed"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1056,7 +1470,154 @@
             "workload": "mixed"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        }
+      ]
+    },
+    {
+      "id": "single-drafter-exl3-302",
+      "title": "Single user, MTP",
+      "variant": "exl3-302",
+      "fixed": {
+        "prompt_tokens": 2048,
+        "output_tokens": 128,
+        "concurrency": 1,
+        "mode": "drafter",
+        "drafter": "mtp"
+      },
+      "axes": [
+        "depth",
+        "workload"
+      ],
+      "metrics": [
+        "prefill_tok_s",
+        "decode_tok_s"
+      ],
+      "compare": "llama.cpp",
+      "results": [
+        {
+          "engine": "gufo",
+          "params": {
+            "depth": 0,
+            "workload": "mixed"
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-single-drafter-exl3-302",
+          "metrics": {
+            "prefill_tok_s": {
+              "value": 1408.97,
+              "sd": null,
+              "n": 1
+            },
+            "decode_tok_s": {
+              "value": 44.94,
+              "sd": null,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "depth": 4096,
+            "workload": "mixed"
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-single-drafter-exl3-302",
+          "metrics": {
+            "prefill_tok_s": {
+              "value": 1332.86,
+              "sd": null,
+              "n": 1
+            },
+            "decode_tok_s": {
+              "value": 47.44,
+              "sd": null,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "depth": 16384,
+            "workload": "mixed"
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-single-drafter-exl3-302",
+          "metrics": {
+            "prefill_tok_s": {
+              "value": 1325.17,
+              "sd": null,
+              "n": 1
+            },
+            "decode_tok_s": {
+              "value": 48.19,
+              "sd": null,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "depth": 32768,
+            "workload": "mixed"
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-single-drafter-exl3-302",
+          "metrics": {
+            "prefill_tok_s": {
+              "value": 1277.27,
+              "sd": null,
+              "n": 1
+            },
+            "decode_tok_s": {
+              "value": 40.99,
+              "sd": null,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "depth": 0,
+            "workload": "mixed"
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "depth": 4096,
+            "workload": "mixed"
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "depth": 16384,
+            "workload": "mixed"
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "depth": 32768,
+            "workload": "mixed"
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         }
       ]
@@ -1089,15 +1650,15 @@
             "workload": "mixed"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-drafter-exl3-218",
+          "run": "gufo-2026-12-23-6162ae2b-single-drafter-exl3-218",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1415.95,
+              "value": 1431.28,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 47.0,
+              "value": 49.58,
               "sd": null,
               "n": 1
             }
@@ -1110,15 +1671,15 @@
             "workload": "mixed"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-drafter-exl3-218",
+          "run": "gufo-2026-12-23-6162ae2b-single-drafter-exl3-218",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1338.34,
+              "value": 1354.12,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 49.01,
+              "value": 51.0,
               "sd": null,
               "n": 1
             }
@@ -1131,15 +1692,15 @@
             "workload": "mixed"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-drafter-exl3-218",
+          "run": "gufo-2026-12-23-6162ae2b-single-drafter-exl3-218",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1225.97,
+              "value": 1324.88,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 47.7,
+              "value": 48.24,
               "sd": null,
               "n": 1
             }
@@ -1152,15 +1713,15 @@
             "workload": "mixed"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-single-drafter-exl3-218",
+          "run": "gufo-2026-12-23-6162ae2b-single-drafter-exl3-218",
           "metrics": {
             "prefill_tok_s": {
-              "value": 1277.94,
+              "value": 1297.68,
               "sd": null,
               "n": 1
             },
             "decode_tok_s": {
-              "value": 49.01,
+              "value": 49.32,
               "sd": null,
               "n": 1
             }
@@ -1173,7 +1734,7 @@
             "workload": "mixed"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1183,7 +1744,7 @@
             "workload": "mixed"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1193,7 +1754,7 @@
             "workload": "mixed"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1203,7 +1764,7 @@
             "workload": "mixed"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         }
       ]
@@ -1232,10 +1793,10 @@
             "concurrency": 1
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-ar-exl3-316-ar",
+          "run": "gufo-2026-12-23-6162ae2b-multi-ar-exl3-316-ar",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 33.973196495214864,
+              "value": 34.58135303001325,
               "n": 1
             }
           }
@@ -1246,10 +1807,10 @@
             "concurrency": 2
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-ar-exl3-316-ar-2",
+          "run": "gufo-2026-12-23-6162ae2b-multi-ar-exl3-316-ar-2",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 67.86011106222759,
+              "value": 69.17716758291061,
               "n": 1
             }
           }
@@ -1260,10 +1821,10 @@
             "concurrency": 4
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-ar-exl3-316-ar-3",
+          "run": "gufo-2026-12-23-6162ae2b-multi-ar-exl3-316-ar-3",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 136.1118963805916,
+              "value": 138.3335494151135,
               "n": 1
             }
           }
@@ -1274,10 +1835,10 @@
             "concurrency": 8
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-ar-exl3-316-ar-4",
+          "run": "gufo-2026-12-23-6162ae2b-multi-ar-exl3-316-ar-4",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 273.3218090160396,
+              "value": 276.54840487364925,
               "n": 1
             }
           }
@@ -1288,7 +1849,7 @@
             "concurrency": 1
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1297,7 +1858,7 @@
             "concurrency": 2
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1306,7 +1867,7 @@
             "concurrency": 4
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1315,7 +1876,119 @@
             "concurrency": 8
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        }
+      ]
+    },
+    {
+      "id": "multi-ar-exl3-302",
+      "title": "Multiple users, autoregressive",
+      "variant": "exl3-302",
+      "fixed": {
+        "prompt_tokens": 1024,
+        "output_tokens": 128,
+        "context": 4096,
+        "mode": "ar"
+      },
+      "axes": [
+        "concurrency"
+      ],
+      "metrics": [
+        "aggregate_decode_tok_s"
+      ],
+      "compare": "llama.cpp",
+      "results": [
+        {
+          "engine": "gufo",
+          "params": {
+            "concurrency": 1
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-multi-ar-exl3-302-ar",
+          "metrics": {
+            "aggregate_decode_tok_s": {
+              "value": 33.799836056377394,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "concurrency": 2
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-multi-ar-exl3-302-ar-2",
+          "metrics": {
+            "aggregate_decode_tok_s": {
+              "value": 67.61125328148577,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "concurrency": 4
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-multi-ar-exl3-302-ar-3",
+          "metrics": {
+            "aggregate_decode_tok_s": {
+              "value": 135.2414161320354,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "concurrency": 8
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-multi-ar-exl3-302-ar-4",
+          "metrics": {
+            "aggregate_decode_tok_s": {
+              "value": 270.35827440260033,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "concurrency": 1
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "concurrency": 2
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "concurrency": 4
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "concurrency": 8
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         }
       ]
@@ -1344,10 +2017,10 @@
             "concurrency": 1
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-ar-exl3-218-ar",
+          "run": "gufo-2026-12-23-6162ae2b-multi-ar-exl3-218-ar",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 38.10729123865213,
+              "value": 38.29124225765589,
               "n": 1
             }
           }
@@ -1358,10 +2031,10 @@
             "concurrency": 2
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-ar-exl3-218-ar-2",
+          "run": "gufo-2026-12-23-6162ae2b-multi-ar-exl3-218-ar-2",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 76.23375209379088,
+              "value": 76.58503757997599,
               "n": 1
             }
           }
@@ -1372,10 +2045,10 @@
             "concurrency": 4
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-ar-exl3-218-ar-3",
+          "run": "gufo-2026-12-23-6162ae2b-multi-ar-exl3-218-ar-3",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 152.45887201788904,
+              "value": 153.16197277785398,
               "n": 1
             }
           }
@@ -1386,10 +2059,10 @@
             "concurrency": 8
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-ar-exl3-218-ar-4",
+          "run": "gufo-2026-12-23-6162ae2b-multi-ar-exl3-218-ar-4",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 300.0817089527266,
+              "value": 306.0926879535617,
               "n": 1
             }
           }
@@ -1400,7 +2073,7 @@
             "concurrency": 1
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1409,7 +2082,7 @@
             "concurrency": 2
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1418,7 +2091,7 @@
             "concurrency": 4
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1427,7 +2100,7 @@
             "concurrency": 8
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         }
       ]
@@ -1460,10 +2133,10 @@
             "mode": "ar"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-316-ar",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-316-ar",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 34.364500828672156,
+              "value": 34.62542439868712,
               "n": 1
             }
           }
@@ -1476,10 +2149,10 @@
             "mode": "drafter"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-316-mtp",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-316-mtp",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 47.914163734161676,
+              "value": 47.427351592430426,
               "n": 1
             }
           }
@@ -1492,10 +2165,10 @@
             "mode": "drafter"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-316-mtp-2",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-316-mtp-2",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 96.671577626438,
+              "value": 94.91623858921267,
               "n": 1
             }
           }
@@ -1508,10 +2181,10 @@
             "mode": "drafter"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-316-mtp-3",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-316-mtp-3",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 194.41092316074747,
+              "value": 189.89440617482944,
               "n": 1
             }
           }
@@ -1524,10 +2197,10 @@
             "mode": "drafter"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-316-mtp-4",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-316-mtp-4",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 385.29831415410627,
+              "value": 380.04328799358325,
               "n": 1
             }
           }
@@ -1540,7 +2213,7 @@
             "mode": "drafter"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1551,7 +2224,7 @@
             "mode": "drafter"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1562,7 +2235,7 @@
             "mode": "drafter"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1573,7 +2246,153 @@
             "mode": "drafter"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        }
+      ]
+    },
+    {
+      "id": "multi-drafter-exl3-302",
+      "title": "Multiple users, MTP",
+      "variant": "exl3-302",
+      "fixed": {
+        "prompt_tokens": 1024,
+        "output_tokens": 128,
+        "context": 4096,
+        "drafter": "mtp"
+      },
+      "axes": [
+        "concurrency",
+        "workload",
+        "mode"
+      ],
+      "metrics": [
+        "aggregate_decode_tok_s"
+      ],
+      "compare": "llama.cpp",
+      "results": [
+        {
+          "engine": "gufo",
+          "params": {
+            "concurrency": 1,
+            "workload": "mixed",
+            "mode": "ar"
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-302-ar",
+          "metrics": {
+            "aggregate_decode_tok_s": {
+              "value": 33.772853842505626,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "concurrency": 1,
+            "workload": "mixed",
+            "mode": "drafter"
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-302-mtp",
+          "metrics": {
+            "aggregate_decode_tok_s": {
+              "value": 53.21054372926811,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "concurrency": 2,
+            "workload": "mixed",
+            "mode": "drafter"
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-302-mtp-2",
+          "metrics": {
+            "aggregate_decode_tok_s": {
+              "value": 106.2697664374451,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "concurrency": 4,
+            "workload": "mixed",
+            "mode": "drafter"
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-302-mtp-3",
+          "metrics": {
+            "aggregate_decode_tok_s": {
+              "value": 212.6967883996085,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "concurrency": 8,
+            "workload": "mixed",
+            "mode": "drafter"
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-302-mtp-4",
+          "metrics": {
+            "aggregate_decode_tok_s": {
+              "value": 425.22513575628705,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "concurrency": 1,
+            "workload": "mixed",
+            "mode": "drafter"
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "concurrency": 2,
+            "workload": "mixed",
+            "mode": "drafter"
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "concurrency": 4,
+            "workload": "mixed",
+            "mode": "drafter"
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "concurrency": 8,
+            "workload": "mixed",
+            "mode": "drafter"
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         }
       ]
@@ -1606,10 +2425,10 @@
             "mode": "ar"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-218-ar",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-218-ar",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 38.09189145048924,
+              "value": 38.349391267079596,
               "n": 1
             }
           }
@@ -1622,10 +2441,10 @@
             "mode": "drafter"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-218-mtp",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-218-mtp",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 57.530528018489676,
+              "value": 50.65364612582434,
               "n": 1
             }
           }
@@ -1638,10 +2457,10 @@
             "mode": "drafter"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-218-mtp-2",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-218-mtp-2",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 115.04709147986836,
+              "value": 101.41751882392961,
               "n": 1
             }
           }
@@ -1654,10 +2473,10 @@
             "mode": "drafter"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-218-mtp-3",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-218-mtp-3",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 226.20146496228574,
+              "value": 202.618126917435,
               "n": 1
             }
           }
@@ -1670,10 +2489,10 @@
             "mode": "drafter"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-multi-mixed-exl3-218-mtp-4",
+          "run": "gufo-2026-12-23-6162ae2b-multi-mixed-exl3-218-mtp-4",
           "metrics": {
             "aggregate_decode_tok_s": {
-              "value": 458.36961779855704,
+              "value": 405.3515997912261,
               "n": 1
             }
           }
@@ -1686,7 +2505,7 @@
             "mode": "drafter"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1697,7 +2516,7 @@
             "mode": "drafter"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1708,7 +2527,7 @@
             "mode": "drafter"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1719,7 +2538,7 @@
             "mode": "drafter"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         }
       ]
@@ -1745,10 +2564,25 @@
             "model_variant": "exl3-218"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-loading",
+          "run": "gufo-2026-12-23-6162ae2b-loading",
           "metrics": {
             "load_ready_s": {
-              "value": 28.288,
+              "value": 25.405,
+              "sd": null,
+              "n": 1
+            }
+          }
+        },
+        {
+          "engine": "gufo",
+          "params": {
+            "model_variant": "exl3-302"
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-loading",
+          "metrics": {
+            "load_ready_s": {
+              "value": 29.481,
               "sd": null,
               "n": 1
             }
@@ -1760,10 +2594,10 @@
             "model_variant": "exl3-316"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-loading",
+          "run": "gufo-2026-12-23-6162ae2b-loading",
           "metrics": {
             "load_ready_s": {
-              "value": 31.821,
+              "value": 24.438,
               "sd": null,
               "n": 1
             }
@@ -1775,7 +2609,16 @@
             "model_variant": "exl3-218"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "model_variant": "exl3-302"
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         },
         {
@@ -1784,7 +2627,7 @@
             "model_variant": "exl3-316"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         }
       ]
@@ -1812,10 +2655,10 @@
             "workload": "pp2048 + tg128"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-memory-exl3-316",
+          "run": "gufo-2026-12-23-6162ae2b-memory-exl3-316",
           "metrics": {
             "peak_device_memory_bytes": {
-              "value": 52828097740.8
+              "value": 50991999221.76
             }
           }
         },
@@ -1825,7 +2668,48 @@
             "workload": "pp2048 + tg128"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
+          "declared": true
+        }
+      ]
+    },
+    {
+      "id": "memory-exl3-302",
+      "title": "Memory occupation",
+      "variant": "exl3-302",
+      "fixed": {
+        "context": 32768,
+        "mode": "ar",
+        "concurrency": 1
+      },
+      "axes": [
+        "workload"
+      ],
+      "metrics": [
+        "peak_device_memory_bytes"
+      ],
+      "compare": "llama.cpp",
+      "results": [
+        {
+          "engine": "gufo",
+          "params": {
+            "workload": "pp2048 + tg128"
+          },
+          "status": "measured",
+          "run": "gufo-2026-12-23-6162ae2b-memory-exl3-302",
+          "metrics": {
+            "peak_device_memory_bytes": {
+              "value": 49628347105.28
+            }
+          }
+        },
+        {
+          "engine": "llama.cpp",
+          "params": {
+            "workload": "pp2048 + tg128"
+          },
+          "status": "unsupported",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         }
       ]
@@ -1853,10 +2737,10 @@
             "workload": "pp2048 + tg128"
           },
           "status": "measured",
-          "run": "gufo-2026-12-21-6162ae2b-memory-exl3-218",
+          "run": "gufo-2026-12-23-6162ae2b-memory-exl3-218",
           "metrics": {
             "peak_device_memory_bytes": {
-              "value": 41016937676.8
+              "value": 39588861050.88
             }
           }
         },
@@ -1866,7 +2750,7 @@
             "workload": "pp2048 + tg128"
           },
           "status": "unsupported",
-          "reason": "llama.cpp does not load mixed-width EXL3 safetensors",
+          "reason": "llama.cpp b13565 does not load mixed-width EXL3 safetensors",
           "declared": true
         }
       ]
