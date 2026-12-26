@@ -1,0 +1,297 @@
+{
+  "version": 2,
+  "repo": "abliter8-ai/euroKitty-Gufo-extension",
+  "revision": "724250abc7134827b9bacc7c163972b1b2cb4b88",
+  "reviewed_on": "2026-12-26",
+  "title": "euroKitty Gufo extension",
+  "type": "inference engine extension",
+  "description": "A Gufo extension that runs mixed-width EXL3 files of NemoChonk Nano 95B on AMD Ryzen AI machines with 32 to 128 GB of memory.",
+  "hero": {
+    "display": "Gufo extension",
+    "subtitle": "NemoChonk Nano 95B from 32 GB",
+    "platform": "AMD Ryzen AI  /  Gufo 0.44.0",
+    "provider_icon": "model.mistral",
+    "platform_icon": "platform.amd",
+    "badge": "engine.gufo",
+    "alt": "A Gufo extension that runs NemoChonk Nano 95B on AMD Ryzen AI machines from 32 GB of memory. Gufo is the only engine this repository targets."
+  },
+  "purpose": "Run **NemoChonk Nano 95B** on an AMD Ryzen AI machine with 32 to 128 GB of unified memory. This extension for the Gufo engine reads mixed-width EXL3 files directly on the GPU, so the model stays in memory on machines that are too small for the GGUF. It includes speculative decoding with the model draft head, image input and LoRA adapters.",
+  "limitations": "It needs Linux, an AMD RDNA 3.5 GPU (`gfx1151` or `gfx1150`) and **Gufo 0.44.0**. Gufo 0.45.0 has a newer extension API, outside the range this extension accepts. On a 32 GB machine it runs the 2.18 bpw file with an 8K context and one session, at lower quality than the larger files. A cold load takes 24 to 29 s on Strix Halo. The speed figures are single runs at temperature 0.",
+  "support": [
+    {
+      "system": "Linux · AMD Ryzen AI Max+ 395 (Radeon 8060S, gfx1151) · 96–128 GB",
+      "status": "Tested by the project with the 3.16 bpw file. Benchmark data in the repository",
+      "source": "https://github.com/abliter8-ai/euroKitty-Gufo-extension/blob/724250abc7134827b9bacc7c163972b1b2cb4b88/docs/BENCHMARKS.md#L5"
+    },
+    {
+      "system": "Linux · AMD Strix Halo (gfx1151) · 64 GB",
+      "status": "Tested by the project with the 3.16 or 2.18 bpw file",
+      "source": "https://github.com/abliter8-ai/euroKitty-Gufo-extension/blob/724250abc7134827b9bacc7c163972b1b2cb4b88/README.md#L102"
+    },
+    {
+      "system": "Linux · 32 GB container cap on gfx1151 (MemoryMax=30G, SwapMax=0)",
+      "status": "Tested by the project with the 2.18 bpw file at 8K context",
+      "source": "https://github.com/abliter8-ai/euroKitty-Gufo-extension/blob/724250abc7134827b9bacc7c163972b1b2cb4b88/README.md#L103"
+    },
+    {
+      "system": "Linux · AMD Ryzen AI 9 HX 370 (Radeon 890M, gfx1150) · 32–64 GB",
+      "status": "Tested by the project with the 2.18 bpw file. Reported in prose, no run data file",
+      "source": "https://github.com/abliter8-ai/euroKitty-Gufo-extension/blob/724250abc7134827b9bacc7c163972b1b2cb4b88/docs/QUALITY.md#L67"
+    },
+    {
+      "system": "Linux · CPU-only Gufo host",
+      "status": "Metadata probe and model catalogue only",
+      "source": "https://github.com/abliter8-ai/euroKitty-Gufo-extension/blob/724250abc7134827b9bacc7c163972b1b2cb4b88/README.md#L105"
+    },
+    {
+      "system": "Gufo 0.44.0 (extension API 0.3.122)",
+      "status": "Accepted. The benchmarks used this release",
+      "source": "https://github.com/abliter8-ai/euroKitty-Gufo-extension/blob/724250abc7134827b9bacc7c163972b1b2cb4b88/extension.json#L5"
+    },
+    {
+      "system": "Gufo 0.45.0 and later (extension API 0.3.138 and later)",
+      "status": "Outside the accepted API range. Read from source on 2026-12-26, not run",
+      "source": "https://github.com/gufo-org/gufo/blob/3b440f2445c2901626220821dc0f0ebb7b6a52c1/docs/extension-api.md#versions"
+    },
+    {
+      "system": "CDNA (gfx90a, gfx942) and RDNA 2 (gfx1030)",
+      "status": "Not targeted",
+      "source": "https://github.com/abliter8-ai/euroKitty-Gufo-extension/blob/724250abc7134827b9bacc7c163972b1b2cb4b88/README.md#L222"
+    }
+  ],
+  "checks": [
+    {
+      "requires": "You need Git and a C++23 compiler. No GPU and no Gufo. This is not the project build route: it compiles the CPU reference decoder with its test and nothing else. The clone is about 1 MB.",
+      "command": "git clone https://github.com/abliter8-ai/euroKitty-Gufo-extension.git\ncd euroKitty-Gufo-extension\ngit checkout --detach 724250abc7134827b9bacc7c163972b1b2cb4b88\ng++ -std=c++23 -O2 -I src tests/exl3_format_test.cpp src/exl3/reference.cpp -o /tmp/exl3_format_test\n/tmp/exl3_format_test",
+      "expected": "The test prints `exl3_format_test PASS (all 11 bitrates 1.0..8.0 bpw verified)` and exits with 0.",
+      "status": "Executed at this revision on Linux x86-64 with GCC 15.2. The other four tests need a Gufo build, and one of them needs the GPU. They were not run.",
+      "source": "https://github.com/abliter8-ai/euroKitty-Gufo-extension/blob/724250abc7134827b9bacc7c163972b1b2cb4b88/tests/exl3_format_test.cpp#L157-L196"
+    },
+    {
+      "requires": "You need Gufo 0.44.0 on Linux with an AMD `gfx1151` or `gfx1150` GPU. The extension is native code that Gufo builds on your machine. The second command lists the installed extensions and the extension API version of the host.",
+      "command": "gufo extension install https://github.com/abliter8-ai/euroKitty-Gufo-extension@724250abc7134827b9bacc7c163972b1b2cb4b88 --yes\ngufo diagnose --section extensions",
+      "expected": "Gufo builds the module and stores it. The project expects `nemochonk_exl3` in the extensions section. If the host API is 0.3.123 or later, Gufo refuses the extension.",
+      "status": "Not run for this review. The command forms and the `--yes` option are in the Gufo documentation for v0.44.0. The refusal rule is in the Gufo extension guide.",
+      "source": "https://github.com/gufo-org/gufo/blob/6162ae2b8e6a1368fa421eddf60ecca300c2869d/docs/extensions.md"
+    }
+  ],
+  "charts": {
+    "decode": {
+      "type": "bars",
+      "title": "Decode on Strix Halo",
+      "caption": "AMD Ryzen AI Max+ 395 · Gufo 0.44.0 · 2,048-token prompt · 128 tokens out · T=0",
+      "alt": "One request at a time at depth 0. With the draft head the three files wrote 49.58, 44.94 and 46.46 tokens per second. Without it they wrote 37.63, 33.14 and 34.04.",
+      "method": "One request at a time on an AMD Ryzen AI Max+ 395 (Radeon 8060S, 128 GB) with stock Gufo 0.44.0 and extension 0.1.3. The Gufo model-bench harness ran over HTTP with a 2,048-token synthetic prompt, 128 output tokens, temperature 0 and an empty conversation. Each bar is one timed run after one discarded warm-up. MTP is the draft head that ships inside each file.",
+      "source": "https://github.com/abliter8-ai/euroKitty-Gufo-extension/blob/724250abc7134827b9bacc7c163972b1b2cb4b88/docs/BENCHMARKS.md#L7-L75",
+      "source_label": "Single-user tables",
+      "takeaway": "The draft head adds 32 to 36 % to single-request decode. The smallest file is the fastest. Each bar is one run, so do not read small differences between the files as real.",
+      "unit": "tokens per second",
+      "places": 2,
+      "better": "higher",
+      "row_title": "File",
+      "series": [
+        {
+          "key": "mtp",
+          "label": "With MTP"
+        },
+        {
+          "key": "ar",
+          "label": "Without"
+        }
+      ],
+      "columns": [
+        {
+          "key": "memory",
+          "label": "Peak memory"
+        },
+        {
+          "key": "disk",
+          "label": "On disk"
+        }
+      ],
+      "rows": [
+        {
+          "label": "2.18 bpw",
+          "short": "2.18 bpw",
+          "hint": "36.87 GiB peak at 32K context",
+          "mtp": 49.58,
+          "ar": 37.63,
+          "memory": "36.87 GiB",
+          "disk": "30.5 GB"
+        },
+        {
+          "label": "3.02 bpw",
+          "short": "3.02 bpw",
+          "hint": "46.22 GiB peak at 32K context",
+          "mtp": 44.94,
+          "ar": 33.14,
+          "memory": "46.22 GiB",
+          "disk": "40.9 GB"
+        },
+        {
+          "label": "3.16 bpw",
+          "short": "3.16 bpw",
+          "hint": "47.49 GiB peak at 32K context",
+          "mtp": 46.46,
+          "ar": 34.04,
+          "memory": "47.49 GiB",
+          "disk": "42.3 GB"
+        }
+      ]
+    }
+  },
+  "extension": {
+    "name": "nemochonk_exl3",
+    "version": "0.1.3",
+    "api_version": ">= 0.3.120, < 0.3.123",
+    "release_commit": "724250abc7134827b9bacc7c163972b1b2cb4b88",
+    "provider_keys": [
+      "safetensors:nemochonk",
+      "safetensors:NemoChonkForConditionalGeneration"
+    ]
+  },
+  "gufo_api": {
+    "read_on": "2026-12-26",
+    "method": "revision = number of change records under include/gufo/ext/changes/0.3 at each tag",
+    "releases": [
+      {
+        "tag": "v0.43.0",
+        "published": "2026-12-17",
+        "api": "0.3.111",
+        "accepted": false
+      },
+      {
+        "tag": "v0.44.0",
+        "published": "2026-12-20",
+        "commit": "6162ae2b8e6a1368fa421eddf60ecca300c2869d",
+        "api": "0.3.122",
+        "accepted": true
+      },
+      {
+        "tag": "v0.45.0",
+        "published": "2026-12-24",
+        "commit": "3b440f2445c2901626220821dc0f0ebb7b6a52c1",
+        "api": "0.3.138",
+        "accepted": false
+      }
+    ]
+  },
+  "locked_models": [
+    {
+      "id": "nemochonk-exl3-3.16bpw",
+      "repository": "https://huggingface.co/abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.16bpw",
+      "revision": "220f96d6cd2b0ccc567cf851b7824b0966ccc006",
+      "bytes": 42313637020
+    },
+    {
+      "id": "nemochonk-exl3-3.02bpw",
+      "repository": "https://huggingface.co/abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-3.02bpw",
+      "revision": "17c921bb5e880b346158c3d756d3cf81afc635a5",
+      "bytes": 40936599606
+    },
+    {
+      "id": "nemochonk-exl3-2.18bpw",
+      "repository": "https://huggingface.co/abliter8-ai/NemoChonk-Nano-95B-A7B-GSQ-RCO-EXL3-2.18bpw",
+      "revision": "bb4b9baef18fb67b40d186820d15cfac98b3b0bd",
+      "bytes": 30534857374
+    }
+  ],
+  "multi_user": {
+    "note": "Total decode rate in tokens per second. One run each at temperature 0, cached 1,024-token prompt, 128 output tokens, homogeneous prose corpus. No run with mixed prompts is in the repository.",
+    "source": "https://github.com/abliter8-ai/euroKitty-Gufo-extension/blob/724250abc7134827b9bacc7c163972b1b2cb4b88/docs/BENCHMARKS.md#L77-L145",
+    "mtp": {
+      "2.18 bpw": [
+        50.65,
+        101.42,
+        202.62,
+        405.35
+      ],
+      "3.02 bpw": [
+        53.21,
+        106.27,
+        212.7,
+        425.23
+      ],
+      "3.16 bpw": [
+        47.43,
+        94.92,
+        189.89,
+        380.04
+      ]
+    },
+    "ar": {
+      "2.18 bpw": [
+        38.29,
+        76.59,
+        153.16,
+        306.09
+      ],
+      "3.02 bpw": [
+        33.8,
+        67.61,
+        135.24,
+        270.36
+      ],
+      "3.16 bpw": [
+        34.58,
+        69.18,
+        138.33,
+        276.55
+      ]
+    },
+    "requests": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "known_issues": [
+    "extension.json accepts API versions below 0.3.123. Gufo 0.45.0 is 0.3.138.",
+    "flake.nix pins Gufo commit 6162ae21b72089262bf14a9a81f08b90fd440f01, which GitHub does not have. Gufo v0.44.0 is 6162ae2b8e6a1368fa421eddf60ecca300c2869d.",
+    "The --dense-prefill-cache help text in extension.json says 8 GiB. src/engine.hip uses 10 GiB."
+  ],
+  "protocol": {
+    "status": "One unit test was executed for this review. The install, serve and build commands were not run. Speed, memory and quality figures are transcribed from the documents in the repository at the reviewed revision."
+  },
+  "licence": "MIT for original code. Adapted code keeps its Apache-2.0 and MIT notices (THIRD_PARTY_NOTICES.md). Model weights follow the Mistral 5 Ecosystem Open-Weight Licence.",
+  "revision_url": "https://github.com/abliter8-ai/euroKitty-Gufo-extension/tree/724250abc7134827b9bacc7c163972b1b2cb4b88",
+  "assets_used": [
+    {
+      "id": "brand.wordmark",
+      "label": "abliter8 wordmark",
+      "url": "https://artifacts.abliter8.ai/assets/brand/logo-mark-red.png",
+      "sha256": "dd7c0ec2e9eec30e8b734c358a84d4604dcb39a8a75f5458803ba7743d1265da"
+    },
+    {
+      "id": "brand.bitcount",
+      "label": "Bitcount Grid Single",
+      "url": "https://artifacts.abliter8.ai/assets/fonts/BitcountGridSingle.ttf",
+      "sha256": "34b019141e782d148ae1b71efc6966a27c5af9ad2a5d27f1e3e3de45cfc1b25a"
+    },
+    {
+      "id": "brand.github-sharing-card",
+      "label": "GitHub social template",
+      "url": "https://artifacts.abliter8.ai/a8-github/github-sharing-card.png",
+      "sha256": "723363f90af33cdf1d07322d082a66f4e2595d1f26edc75b935e9084bc351ea3"
+    },
+    {
+      "id": "platform.amd",
+      "label": "AMD",
+      "url": "https://get.abliter8.ai/doc-assets/other_icons/amd.png",
+      "sha256": "d7d862c417b94dcb1c19bc15de1c233b241710a2fcb40e516282c9bcda32882a"
+    },
+    {
+      "id": "model.mistral",
+      "label": "Mistral",
+      "url": "https://get.abliter8.ai/doc-assets/other_icons/mistral.png",
+      "sha256": "08168d8c61688cbd999b7553deba0c382096301ea0f36ef2797c3cd889b049d8"
+    },
+    {
+      "id": "engine.gufo",
+      "label": "Gufo",
+      "url": "https://artifacts.abliter8.ai/a8-github/gufo.png",
+      "sha256": "1bb4892496373a2061362092cd2ec109ac8da3da145ece348894efdca7c336da"
+    }
+  ]
+}
